@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Codevean — Native Mobile IDE for Android</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #141312;
+      --paper-2: #1c1a18;
+      --paper-3: #25221f;
+      --ink: #efeae1;
+      --ink-muted: #a69f95;
+      --ink-dim: #736c63;
+      --crimson: #e02638;
+      --crimson-deep: #8f1421;
+      --crimson-soft: rgba(224, 38, 56, 0.14);
+      --border: rgba(239, 234, 225, 0.1);
+      --border-strong: rgba(239, 234, 225, 0.2);
+      --ok: #34d399;
+      --radius: 18px;
+      --serif: 'Newsreader', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.58;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    .crimson-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--crimson);
+      z-index: 55;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 3px; left: 0; right: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(20, 19, 18, 0.84);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 13px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--serif);
+      font-size: 1.24rem;
+      letter-spacing: -0.01em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+    .nav-links a:hover { color: var(--crimson); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--paper-2);
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      color: var(--ink-muted);
+      transition: border-color 0.2s, color 0.2s, transform 0.15s;
+    }
+    .pill:hover { border-color: var(--crimson); color: var(--ink); }
+    .pill-cta {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #fdfbf7;
+      font-family: var(--sans);
+      font-weight: 500;
+      font-size: 0.82rem;
+      padding: 7px 15px;
+    }
+    .pill-cta:hover { background: #c51c2d; border-color: #c51c2d; color: #fdfbf7; transform: translateY(-1px); }
+    .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--crimson);
+      display: inline-block;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      padding: 112px 22px 68px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      background:
+        radial-gradient(circle at 75% 40%, rgba(224, 38, 56, 0.16) 0%, rgba(224, 38, 56, 0.04) 40%, transparent 72%),
+        var(--paper);
+    }
+    .hero-art-wrap {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .hero-art {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right center;
+      opacity: 0.96;
+      filter: contrast(1.04);
+    }
+    .hero-art-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #141312 0%, #141312 34%, rgba(20, 19, 18, 0.74) 55%, rgba(20, 19, 18, 0.0) 80%);
+      z-index: 1;
+    }
+    .hero-art-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20, 19, 18, 0.08) 0%, rgba(20, 19, 18, 0.52) 84%, #141312 100%);
+      z-index: 1;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1080px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(3.3rem, 7.2vw, 5.5rem);
+      line-height: 1.01;
+      letter-spacing: -0.025em;
+    }
+    .hero-sub {
+      margin-top: 18px;
+      font-size: 1.05rem;
+      color: var(--ink-muted);
+      max-width: 47ch;
+    }
+    .hero-sub em {
+      font-family: var(--serif);
+      font-style: italic;
+      color: #ff6b78;
+      font-size: 1.13rem;
+    }
+
+    .spec-grid {
+      margin-top: 30px;
+      max-width: 560px;
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 24px;
+    }
+    .spec-row { display: flex; flex-direction: column; gap: 2px; }
+    .spec-k {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--crimson);
+    }
+    .spec-v { font-size: 0.88rem; color: var(--ink); font-weight: 500; }
+
+    .hero-cta-row {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      background: var(--crimson);
+      color: #fdfbf7;
+      font-weight: 500;
+      font-size: 0.92rem;
+      box-shadow: 0 10px 28px rgba(224, 38, 56, 0.25);
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+    .btn-primary:hover { background: #c51c2d; transform: translateY(-1px); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(28, 26, 24, 0.78);
+      font-size: 0.88rem;
+      color: var(--ink);
+      transition: border-color 0.2s, color 0.2s, transform 0.16s;
+    }
+    .btn-secondary:hover { border-color: var(--crimson); color: #ff6b78; transform: translateY(-1px); }
+    .release-meta {
+      margin-top: 14px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--ink-dim);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Sections */
+    .section {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 84px 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 34px;
+      flex-wrap: wrap;
+    }
+    .chapter-tag {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      color: var(--ink-dim);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .chapter-glyph { font-family: var(--serif); color: var(--crimson); font-size: 1rem; }
+    .section h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.1rem, 4.2vw, 3rem);
+      line-height: 1.07;
+      letter-spacing: -0.02em;
+    }
+    .section-lead {
+      margin-top: 12px;
+      color: var(--ink-muted);
+      max-width: 56ch;
+      font-size: 0.96rem;
+    }
+
+    /* 01 Interactive Simulator */
+    .sim-frame {
+      background: var(--paper-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 28px;
+      align-items: center;
+    }
+    @media (max-width: 820px) { .sim-frame { grid-template-columns: 1fr; } }
+    .phone-stage {
+      background: #080808;
+      color: #f3f1ed;
+      border: 1px solid rgba(239, 234, 225, 0.16);
+      border-radius: 26px;
+      padding: 18px;
+      min-height: 350px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+    .phone-stage.paper-mode {
+      background: #f4f0e7;
+      color: #161311;
+      border-color: rgba(22, 19, 17, 0.22);
+    }
+    .phone-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      opacity: 0.82;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+    }
+    .phone-body {
+      padding: 16px 0;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      line-height: 1.65;
+      flex: 1;
+    }
+    .phone-dock {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(128, 128, 128, 0.14);
+      width: fit-content;
+      margin: 0 auto;
+    }
+    .dock-btn {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      opacity: 0.72;
+      transition: all 0.2s;
+    }
+    .dock-btn.active {
+      background: var(--crimson);
+      color: #ffffff;
+      opacity: 1;
+    }
+    .syn-kw { color: #ff6b78; font-weight: 500; }
+    .syn-fn { color: #93c5fd; }
+    .syn-str { color: #6ee7b7; }
+    .syn-dim { opacity: 0.52; }
+    .paper-mode .syn-kw { color: #c81d2b; }
+    .paper-mode .syn-fn { color: #1d4ed8; }
+    .paper-mode .syn-str { color: #047857; }
+
+    .sim-controls { display: flex; flex-direction: column; gap: 16px; }
+    .sim-controls h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 1.75rem;
+      line-height: 1.15;
+    }
+    .sim-controls p { color: var(--ink-muted); font-size: 0.92rem; }
+    .sim-btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* 02 Architecture Bento */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 820px) { .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .bento-grid { grid-template-columns: 1fr; } }
+    .bento-card {
+      background: var(--paper-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .bento-card:hover { border-color: var(--crimson); transform: translateY(-2px); }
+    .bento-tag {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--crimson);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .bento-card h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 1.32rem;
+      margin-bottom: 8px;
+    }
+    .bento-card p { font-size: 0.89rem; color: var(--ink-muted); }
+
+    /* 03 Crimson Release Notes & Install Spread */
+    .crimson-spread {
+      background: linear-gradient(135deg, #6e101a 0%, #3a0c11 100%);
+      color: #f7f1e7;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+    }
+    .crimson-spread .section { border-bottom: none; }
+    .crimson-spread .chapter-tag { color: rgba(247, 241, 231, 0.72); }
+    .crimson-spread .chapter-glyph { color: #f7f1e7; }
+    .install-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+    @media (max-width: 760px) { .install-grid { grid-template-columns: 1fr; } }
+    .install-card {
+      background: rgba(245, 240, 230, 0.08);
+      border: 1px solid rgba(245, 240, 230, 0.2);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .step-num {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      opacity: 0.75;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .install-card h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 1.32rem;
+      margin-bottom: 8px;
+    }
+    .install-card p { font-size: 0.9rem; color: rgba(247, 241, 231, 0.84); }
+
+    .notes-box {
+      margin-top: 24px;
+      background: rgba(20, 19, 18, 0.45);
+      border: 1px solid rgba(245, 240, 230, 0.18);
+      border-radius: var(--radius);
+      padding: 20px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      line-height: 1.65;
+      color: rgba(247, 241, 231, 0.9);
+      white-space: pre-wrap;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 56px 22px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .footer-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-signoff {
+      font-family: var(--serif);
+      font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+      line-height: 1.15;
+    }
+    .footer-signoff span { color: var(--crimson); font-style: italic; }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-dim);
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(14, 12, 11, 0.76);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      background: var(--paper-2);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .code-block {
+      background: #0c0b0a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      word-break: break-all;
+      margin: 12px 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      z-index: 80;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .hero-art { opacity: 0.42; }
+      .spec-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="crimson-bar" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#cover" class="brand">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="12" cy="12" r="2.6" fill="#e02638"/>
+        </svg>
+        <span>Codevean</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#workspace">Workspace</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#install">Install</a>
+        <a href="https://sidvean.me">Sidvean ↗</a>
+      </nav>
+      <div class="nav-actions">
+        <span class="pill"><span class="dot"></span><span id="navVersionPill">v12 · APK</span></span>
+        <a id="navDownloadBtn" href="https://github.com/sidvean/Codevean-new/releases" target="_blank" rel="noopener noreferrer" class="pill pill-cta">Download APK</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 00 Cover -->
+  <section id="cover" class="hero">
+    <div class="hero-art-wrap" aria-hidden="true">
+      <img class="hero-art" src="./assets/hero_codevean.webp" alt="" />
+    </div>
+    <div class="hero-inner">
+      <div class="eyebrow"><span class="dot"></span> NATIVE ANDROID IDE · KOTLIN + COMPOSE</div>
+      <h1>Codevean</h1>
+      <p class="hero-sub">
+        Pocket-native C &amp; Python IDE with Core AI, live PTY execution, and hardware-encrypted GitHub sync — <em>built for 4–6 GB phones, zero bloat.</em>
+      </p>
+
+      <div class="spec-grid">
+        <div class="spec-row">
+          <span class="spec-k">Editor</span>
+          <span class="spec-v">Sora · JetBrains Mono</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-k">AI Core</span>
+          <span class="spec-v">Copilot Fusion + BYOK</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-k">Runner</span>
+          <span class="spec-v">Live PTY /ws/run + Termux</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-k">Security</span>
+          <span class="spec-v">AndroidKeyStore AES-256</span>
+        </div>
+      </div>
+
+      <div class="hero-cta-row">
+        <a id="heroDownloadBtn" href="https://github.com/sidvean/Codevean-new/releases" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          Download Latest APK
+          <span aria-hidden="true">↓</span>
+        </a>
+        <button id="openVerifyBtn" type="button" class="btn-secondary">
+          Verify SHA-256
+        </button>
+        <a href="https://github.com/sidvean/Codevean-new" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+          GitHub Repo ↗
+        </a>
+      </div>
+      <div class="release-meta" id="releaseMeta">
+        <span>Fetching latest release from GitHub…</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 Interactive Workspace -->
+  <section id="workspace" class="section">
+    <div class="section-head">
+      <div>
+        <div class="chapter-tag">01 · WORKSPACE <span class="chapter-glyph">見</span></div>
+        <h2>Code, Core AI, and GitHub in one pill.</h2>
+        <p class="section-lead">Tap the bottom dock inside the phone below to switch tabs, flip Carbon OLED / Ryoku Paper, or run <code>hello.c</code> live.</p>
+      </div>
+      <button id="togglePhoneThemeBtn" type="button" class="pill">Preview: Carbon OLED</button>
+    </div>
+
+    <div class="sim-frame">
+      <div id="phoneStage" class="phone-stage">
+        <div class="phone-top">
+          <span id="stageTitle">hello.c</span>
+          <span id="stageBadge">Sora Editor</span>
+        </div>
+        <div id="stageBody" class="phone-body"></div>
+        <div class="phone-dock" role="tablist" aria-label="Workspace Tabs">
+          <button class="dock-btn active" data-tab="code" type="button">Code</button>
+          <button class="dock-btn" data-tab="core" type="button">Core</button>
+          <button class="dock-btn" data-tab="git" type="button">GitHub</button>
+        </div>
+      </div>
+
+      <div class="sim-controls">
+        <span id="simEyebrow" class="bento-tag">TAB 01 // CODE EDITOR</span>
+        <h3 id="simHeading">Sora editor + live PTY runner.</h3>
+        <p id="simDesc">Write C or Python with hardware-smooth scrolling, then hit Run to test interactive <code>scanf()</code> and <code>input()</code> over WebSocket.</p>
+        <div class="sim-btn-row">
+          <button id="runDemoBtn" type="button" class="pill pill-cta">▶ Run hello.c (stdin: 46)</button>
+          <button id="resetDemoBtn" type="button" class="pill">Reset editor</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Architecture Bento -->
+  <section id="architecture" class="section">
+    <div class="chapter-tag">02 · ARCHITECTURE <span class="chapter-glyph">構</span></div>
+    <h2>Everything inside the APK.</h2>
+
+    <div class="bento-grid" style="margin-top:28px;">
+      <article class="bento-card">
+        <span class="bento-tag">Editor</span>
+        <h3>Sora + 3-Font Stack</h3>
+        <p>Newsreader display headers, Inter controls, and JetBrains Mono in the Sora editor—zero sluggish WebViews.</p>
+      </article>
+      <article class="bento-card">
+        <span class="bento-tag">Core AI</span>
+        <h3>Copilot Fusion &amp; BYOK</h3>
+        <p>Connect GitHub Copilot or bring your own Gemini, OpenAI, Anthropic, or OpenRouter keys with 1-tap diff approvals.</p>
+      </article>
+      <article class="bento-card">
+        <span class="bento-tag">Execution</span>
+        <h3>Interactive PTY Runner</h3>
+        <p>Real-time stdin/stdout over <code>wss://</code> for C &amp; Python <code>scanf()</code>/<code>input()</code>, plus Termux presets.</p>
+      </article>
+      <article class="bento-card">
+        <span class="bento-tag">Security</span>
+        <h3>Hardware SecretVault</h3>
+        <p>Keys and OAuth tokens stay encrypted in AndroidKeyStore AES-256-GCM with cloud backup disabled.</p>
+      </article>
+      <article class="bento-card">
+        <span class="bento-tag">GitHub</span>
+        <h3>Actions &amp; OTA Updates</h3>
+        <p>Clone repos, push commits, track live CI workflow runs, and install signed GitHub Release updates in-app.</p>
+      </article>
+      <article class="bento-card">
+        <span class="bento-tag">Roadmap · v2</span>
+        <h3>Veanter Companion</h3>
+        <p>Upcoming sibling terminal APK for offline GCC/Clang compilation over a signature-verified local bridge.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 03 Install & Release Notes -->
+  <div id="install" class="crimson-spread">
+    <section class="section">
+      <div class="chapter-tag">03 · INSTALL ON ANDROID <span class="chapter-glyph">入</span></div>
+      <h2>Up and running in 60 seconds.</h2>
+
+      <div class="install-grid">
+        <article class="install-card">
+          <span class="step-num">STEP 01</span>
+          <h3>Download the APK</h3>
+          <p>Grab the latest signed release directly from GitHub Releases (Android 7.0+ / minSdk 24).</p>
+        </article>
+        <article class="install-card">
+          <span class="step-num">STEP 02</span>
+          <h3>Allow Install</h3>
+          <p>Tap the APK in your browser or file manager and enable "Install unknown apps" once.</p>
+        </article>
+        <article class="install-card">
+          <span class="step-num">STEP 03</span>
+          <h3>Code or Connect</h3>
+          <p>Start immediately with an offline C/Python template or sign in with GitHub to sync repos &amp; Copilot.</p>
+        </article>
+      </div>
+
+      <div id="releaseNotesBox" class="notes-box">Loading latest release notes…</div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-signoff">
+        Built for pocket craft.<br />Part of <span>Sidvean</span>.
+      </div>
+      <div class="footer-links">
+        <a href="https://sidvean.me" class="pill">sidvean.me ↗</a>
+        <a href="https://github.com/sidvean/Codevean-new/issues/new" target="_blank" rel="noopener noreferrer" class="pill">Report Bug ↗</a>
+        <a href="https://instagram.com/being_ash__" target="_blank" rel="noopener noreferrer" class="pill">@being_ash__ ↗</a>
+        <a href="mailto:sidvean@gmail.com" class="pill">sidvean@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <span>CODEVEAN · © 2026 SIDDHARTH MAHIDA</span>
+      <span>codevean.sidvean.me</span>
+    </div>
+  </footer>
+
+  <!-- SHA-256 Verify Modal -->
+  <div id="verifyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Verify APK SHA-256">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 style="font-family:var(--serif);font-size:1.45rem;font-weight:400;">Verify APK Checksum</h3>
+        <button id="closeVerifyBtn" class="pill" type="button">ESC ✕</button>
+      </div>
+      <p style="font-size:0.88rem;color:var(--ink-muted);">Compare the downloaded APK against the official SHA-256 hash from GitHub Releases:</p>
+      <div id="shaDisplay" class="code-block">SHA-256 will appear here when published in release notes.</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button id="copyShaBtn" type="button" class="pill pill-cta">Copy SHA-256</button>
+        <a href="https://github.com/sidvean/Codevean-new/releases" target="_blank" rel="noopener noreferrer" class="pill">View on GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      // Interactive Workspace Simulator
+      const phoneStage = document.getElementById('phoneStage');
+      const stageTitle = document.getElementById('stageTitle');
+      const stageBadge = document.getElementById('stageBadge');
+      const stageBody = document.getElementById('stageBody');
+      const simEyebrow = document.getElementById('simEyebrow');
+      const simHeading = document.getElementById('simHeading');
+      const simDesc = document.getElementById('simDesc');
+      const dockBtns = document.querySelectorAll('.dock-btn');
+      const toggleThemeBtn = document.getElementById('togglePhoneThemeBtn');
+
+      let activeTab = 'code';
+      let isPaperPreview = false;
+      let demoRan = false;
+
+      const codeHtml = () => demoRan
+        ? `<div class="syn-dim">$ codevean run --target hello.c</div>
+<div style="color:#34d399;">✓ Static syntax check passed (0 errors)</div>
+<div class="syn-dim">$ cloud-runner c "hello.c"</div>
+<div>Compiling C...</div>
+<div>Running...</div>
+<div>Enter an integer: <span style="color:#e02638;font-weight:600;">46</span></div>
+<div>46 is even.</div>
+<div style="color:#34d399;margin-top:10px;">✓ C Runner finished (exit 0).</div>`
+        : `<div><span class="syn-dim">1 </span><span class="syn-kw">#include</span> <span class="syn-str">&lt;stdio.h&gt;</span></div>
+<div><span class="syn-dim">2 </span></div>
+<div><span class="syn-dim">3 </span><span class="syn-kw">int</span> <span class="syn-fn">main</span>(<span class="syn-kw">void</span>) {</div>
+<div><span class="syn-dim">4 </span>  <span class="syn-kw">int</span> n;</div>
+<div><span class="syn-dim">5 </span>  <span class="syn-fn">printf</span>(<span class="syn-str">"Enter an integer: "</span>);</div>
+<div><span class="syn-dim">6 </span>  <span class="syn-kw">if</span> (<span class="syn-fn">scanf</span>(<span class="syn-str">"%d"</span>, &amp;n) == 1)</div>
+<div><span class="syn-dim">7 </span>    <span class="syn-fn">printf</span>(<span class="syn-str">"%d is %s\\n"</span>, n, n%2 ? <span class="syn-str">"odd"</span> : <span class="syn-str">"even"</span>);</div>
+<div><span class="syn-dim">8 </span>  <span class="syn-kw">return</span> 0;</div>
+<div><span class="syn-dim">9 </span>}</div>`;
+
+      const tabs = {
+        code: {
+          eyebrow: 'TAB 01 // CODE EDITOR',
+          heading: 'Sora editor + live PTY runner.',
+          desc: 'Write C or Python with hardware-smooth scrolling, then hit Run to test interactive scanf() and input() over WebSocket.',
+          title: 'hello.c',
+          badge: () => demoRan ? 'Exit 0 · 0.4s' : 'Sora Editor',
+          body: codeHtml
+        },
+        core: {
+          eyebrow: 'TAB 02 // CORE AI AGENT',
+          heading: 'Workspace-aware AI with real diffs.',
+          desc: 'Copilot Fusion & BYOK models read your project, propose 1-tap reviewable diffs, and verify fixes with run_code.',
+          title: 'Core · Copilot Fusion',
+          badge: () => 'Max Effort',
+          body: () => `<div style="border:1px solid rgba(224,38,56,0.3);border-radius:12px;padding:10px;margin-bottom:12px;">
+<div style="color:#34d399;">✓ Read hello.c (9L)</div>
+<div style="color:#34d399;">✓ Edited hello.c (+4 / -1)</div>
+<div style="color:#34d399;">✓ Ran run_code(hello.c, stdin="46")</div>
+</div>
+<div style="font-family:var(--sans);font-size:0.86rem;line-height:1.55;">
+Verified <strong>hello.c</strong> with input <code>46</code> → <code>46 is even.</code> (exit 0).
+</div>`
+        },
+        git: {
+          eyebrow: 'TAB 03 // GITHUB & OTA',
+          heading: 'Commit, push, and check Actions.',
+          desc: 'Sync branches, manage issues, watch CI workflow runs turn green, and install verified APKs in-app.',
+          title: 'sidvean/Codevean-new',
+          badge: () => 'main · synced',
+          body: () => `<div style="font-weight:500;margin-bottom:8px;">Latest Workflow</div>
+<div style="border:1px solid rgba(128,128,128,0.22);border-radius:12px;padding:10px;margin-bottom:10px;">
+<div style="color:#34d399;">✓ Release APK</div>
+<div class="syn-dim" style="font-size:0.74rem;margin-top:3px;">Signed APK · SHA-256 verified</div>
+</div>
+<div class="syn-dim" style="font-size:0.75rem;">working tree clean · 0 uncommitted</div>`
+        }
+      };
+
+      function renderWorkspace() {
+        const t = tabs[activeTab];
+        phoneStage.classList.toggle('paper-mode', isPaperPreview);
+        stageTitle.textContent = t.title;
+        stageBadge.textContent = t.badge();
+        stageBody.innerHTML = t.body();
+        simEyebrow.textContent = t.eyebrow;
+        simHeading.textContent = t.heading;
+        simDesc.textContent = t.desc;
+        dockBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === activeTab));
+      }
+      renderWorkspace();
+
+      dockBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTab = btn.dataset.tab;
+          renderWorkspace();
+        });
+      });
+
+      toggleThemeBtn.addEventListener('click', () => {
+        isPaperPreview = !isPaperPreview;
+        toggleThemeBtn.textContent = isPaperPreview ? 'Preview: Ryoku Paper' : 'Preview: Carbon OLED';
+        renderWorkspace();
+      });
+
+      document.getElementById('runDemoBtn').addEventListener('click', () => {
+        activeTab = 'code';
+        demoRan = true;
+        renderWorkspace();
+      });
+      document.getElementById('resetDemoBtn').addEventListener('click', () => {
+        activeTab = 'code';
+        demoRan = false;
+        renderWorkspace();
+      });
+
+      // SHA-256 Modal
+      const verifyModal = document.getElementById('verifyModal');
+      const shaDisplay = document.getElementById('shaDisplay');
+      let latestSha = '';
+
+      document.getElementById('openVerifyBtn').addEventListener('click', () => verifyModal.classList.add('open'));
+      document.getElementById('closeVerifyBtn').addEventListener('click', () => verifyModal.classList.remove('open'));
+      verifyModal.addEventListener('click', (e) => { if (e.target === verifyModal) verifyModal.classList.remove('open'); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') verifyModal.classList.remove('open'); });
+
+      document.getElementById('copyShaBtn').addEventListener('click', () => {
+        const text = latestSha || shaDisplay.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast('Copied checksum')).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      });
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast('Copied checksum'); } catch (_) {}
+        document.body.removeChild(ta);
+      }
+
+      // Live GitHub Releases Fetch
+      (async function fetchLatestRelease() {
+        const metaEl = document.getElementById('releaseMeta');
+        const notesBox = document.getElementById('releaseNotesBox');
+        const dlBtn = document.getElementById('heroDownloadBtn');
+        const navDl = document.getElementById('navDownloadBtn');
+        const navPill = document.getElementById('navVersionPill');
+        try {
+          const res = await fetch('https://api.github.com/repos/sidvean/Codevean-new/releases/latest', {
+            headers: { 'Accept': 'application/vnd.github+json' }
+          });
+          if (!res.ok) throw new Error('No release');
+          const data = await res.json();
+          const tag = data.tag_name || 'v12';
+          const apks = (data.assets || []).filter(a => a.name && a.name.toLowerCase().endsWith('.apk'));
+          const apk = apks.find(a => a.name.toLowerCase().includes('release'))
+            || apks.find(a => !a.name.toLowerCase().includes('debug'))
+            || apks[0];
+          navPill.textContent = tag + ' · APK';
+          if (apk && apk.browser_download_url) {
+            dlBtn.href = apk.browser_download_url;
+            navDl.href = apk.browser_download_url;
+            const mb = apk.size ? (apk.size / (1024 * 1024)).toFixed(1) + ' MB' : 'APK';
+            metaEl.textContent = `${tag} · ${apk.name} (${mb}) · Android 7.0+`;
+          } else {
+            metaEl.textContent = `${tag} · Published on GitHub Releases`;
+          }
+          const body = (data.body || '').trim();
+          notesBox.textContent = body || `Codevean ${tag} — latest signed Android release.`;
+          const shaMatch = body.match(/\b[a-fA-F0-9]{64}\b/);
+          if (shaMatch) {
+            latestSha = shaMatch[0];
+            shaDisplay.textContent = latestSha;
+          }
+        } catch (_) {
+          metaEl.textContent = 'Android 7.0+ (minSdk 24) · Direct APK via GitHub Releases';
+          notesBox.textContent = 'Latest signed APK builds are published automatically on GitHub Releases (sidvean/Codevean-new).';
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>
