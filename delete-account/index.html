@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete Account &amp; Data — Codevean</title>
+  <meta name="description" content="Learn how to delete your Codevean account and associated data, and which files remain on your device or GitHub." />
+  <link rel="canonical" href="https://codevean.sidvean.me/delete-account" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #141312;
+      --paper-2: #1C1A18;
+      --ink: #EFEAE1;
+      --muted: #A69F95;
+      --dim: #736C63;
+      --crimson: #E02638;
+      --border: rgba(239, 234, 225, 0.12);
+      --serif: 'Newsreader', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .crimson-bar { height: 3px; background: var(--crimson); }
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(20, 19, 18, 0.92);
+    }
+    .topbar-inner, main, footer {
+      width: min(100% - 40px, 860px);
+      margin: 0 auto;
+    }
+    .topbar-inner {
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--serif);
+      font-size: 1.25rem;
+    }
+    .brand-mark {
+      width: 22px;
+      height: 22px;
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      display: inline-grid;
+      place-items: center;
+      color: var(--crimson);
+      font-size: 0.8rem;
+    }
+    .back-link {
+      color: var(--muted);
+      font-size: 0.84rem;
+      text-decoration: none;
+    }
+    .back-link:hover, a:hover { color: #FF7180; }
+    main { padding: 76px 0 88px; }
+    .eyebrow {
+      color: var(--crimson);
+      font: 500 0.72rem/1.4 var(--mono);
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
+    h1 {
+      max-width: 720px;
+      margin: 0;
+      font-size: clamp(2.8rem, 7vw, 4.6rem);
+      letter-spacing: -0.035em;
+      line-height: 1.03;
+    }
+    .intro {
+      max-width: 620px;
+      margin: 20px 0 42px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+    .content-grid { display: grid; gap: 16px; }
+    .panel {
+      padding: 25px 27px;
+      background: var(--paper-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 1.65rem;
+      line-height: 1.2;
+    }
+    .panel p { margin: 0 0 12px; color: var(--muted); }
+    .panel p:last-child { margin-bottom: 0; }
+    ul { margin: 10px 0 0; padding-left: 21px; color: var(--muted); }
+    li { padding: 3px 0; }
+    .option-label {
+      display: inline-block;
+      margin-bottom: 10px;
+      color: var(--crimson);
+      font: 500 0.69rem/1.4 var(--mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .path {
+      display: inline-block;
+      margin: 8px 0 10px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: rgba(20, 19, 18, 0.55);
+      color: var(--ink);
+      font: 0.78rem/1.6 var(--mono);
+      overflow-wrap: anywhere;
+    }
+    .email-link {
+      color: var(--ink);
+      text-decoration-color: var(--crimson);
+      text-underline-offset: 4px;
+    }
+    .fine-print {
+      margin-top: 18px !important;
+      font-size: 0.84rem;
+      color: var(--dim) !important;
+    }
+    footer {
+      padding: 20px 0 34px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--dim);
+      font: 0.7rem/1.5 var(--mono);
+    }
+    footer a { text-decoration: none; color: var(--muted); }
+    @media (max-width: 560px) {
+      main { padding-top: 54px; }
+      .panel { padding: 21px 19px; }
+      .topbar-inner, main, footer { width: min(100% - 32px, 860px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="crimson-bar" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="Codevean home">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span>Codevean</span>
+      </a>
+      <a class="back-link" href="/">Back to Codevean ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">Account &amp; privacy</div>
+    <h1>Delete account<br />&amp; data.</h1>
+    <p class="intro">You can remove your Codevean account from the app or submit a deletion request by email. This page explains what is removed, what remains, and how to proceed.</p>
+
+    <div class="content-grid">
+      <section class="panel" aria-labelledby="deleted-heading">
+        <h2 id="deleted-heading">What gets deleted</h2>
+        <p>When your account deletion is completed, the following account-linked information is removed:</p>
+        <ul>
+          <li>Your account profile.</li>
+          <li>Synced social and profile data.</li>
+          <li>Stored session tokens.</li>
+          <li>App-linked backend records associated with your account.</li>
+        </ul>
+      </section>
+
+      <section class="panel" aria-labelledby="retained-heading">
+        <h2 id="retained-heading">What stays on your device</h2>
+        <p>Deleting your account does not erase files stored locally on your device. Unless you uninstall Codevean or clear its app storage, these items remain:</p>
+        <ul>
+          <li>Local projects and workspace files.</li>
+        </ul>
+        <p>Repositories already pushed to your own GitHub account are also unaffected. Manage those repositories directly on <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="app-heading">
+        <span class="option-label">Option 1</span>
+        <h2 id="app-heading">Delete directly in the app</h2>
+        <p>Open Codevean and follow this path:</p>
+        <div class="path">Profile / Settings → Account → Delete Account</div>
+        <p>Deletion takes effect immediately after you confirm the action in the app.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="email-heading">
+        <span class="option-label">Option 2</span>
+        <h2 id="email-heading">Request deletion by email</h2>
+        <p>Send an email to <a class="email-link" href="mailto:sidvean@gmail.com?subject=Codevean%20Account%20Deletion%20Request">sidvean@gmail.com</a> with the subject below and include your GitHub username so the request can be identified, processed, and confirmed.</p>
+        <div class="path">Subject: Codevean Account Deletion Request</div>
+        <p>Email requests are processed and confirmed within up to 7 days.</p>
+        <p class="fine-print">If you cannot access the app, use the email method. Do not send passwords, access tokens, or other credentials in your request.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <span>CODEVEAN · ACCOUNT &amp; DATA</span>
+    <a href="/">Return to Codevean ↗</a>
+  </footer>
+</body>
+</html>
