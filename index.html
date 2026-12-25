@@ -605,6 +605,37 @@
       .hero-art { opacity: 0.42; }
       .spec-grid { grid-template-columns: 1fr; }
     }
+  
+    .footer-guides { display: flex; flex-direction: column; gap: 12px; }
+    .footer-guides-label { color: var(--ink-dim); font: 0.7rem/1.5 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+    .faq-list { display: grid; gap: 12px; margin-top: 28px; }
+    .faq-item { padding: 20px 22px; background: var(--paper-2); border: 1px solid var(--border); border-radius: var(--radius); }
+    .faq-item h3 { font: 400 1.28rem/1.25 var(--serif); margin-bottom: 8px; }
+    .faq-item p { color: var(--ink-muted); font-size: 0.9rem; max-width: 78ch; }
+    .guide-main { max-width: 1080px; margin: 0 auto; padding: 130px 22px 72px; }
+    .guide-hero { padding: 34px 0 42px; border-bottom: 1px solid var(--border); }
+    .guide-hero h1 { max-width: 850px; font: 400 clamp(2.65rem, 6vw, 4.5rem)/1.04 var(--serif); letter-spacing: -0.03em; }
+    .guide-intro { max-width: 72ch; margin-top: 18px; color: var(--ink-muted); font-size: 1.04rem; }
+    .guide-cta { margin-top: 24px; }
+    .guide-content { max-width: 860px; padding: 42px 0 0; }
+    .guide-block { margin: 0 0 34px; }
+    .guide-block h2 { font: 400 clamp(1.65rem, 3vw, 2.2rem)/1.15 var(--serif); margin-bottom: 12px; }
+    .guide-block p { margin: 0 0 12px; color: var(--ink-muted); font-size: 0.94rem; }
+    .guide-block p:last-child { margin-bottom: 0; }
+    .guide-note { margin-top: 22px; padding: 18px 20px; border: 1px solid var(--border); border-left: 2px solid var(--crimson); border-radius: 0 12px 12px 0; background: var(--paper-2); color: var(--ink-muted); font-size: 0.88rem; }
+    .table-wrap { overflow-x: auto; margin: 18px 0 24px; border: 1px solid var(--border); border-radius: 12px; }
+    .table-wrap table { width: 100%; min-width: 720px; border-collapse: collapse; background: var(--paper-2); font-size: 0.82rem; }
+    .table-wrap th, .table-wrap td { padding: 13px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+    .table-wrap thead th { color: var(--ink); font: 500 0.7rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.05em; background: var(--paper-3); }
+    .table-wrap tbody th { color: var(--ink); font-weight: 500; min-width: 145px; }
+    .table-wrap td { color: var(--ink-muted); min-width: 145px; }
+    .table-wrap tr:last-child th, .table-wrap tr:last-child td { border-bottom: 0; }
+    .samsung-install-note { margin-top: 14px; max-width: 560px; color: var(--ink-muted); font-size: 0.82rem; line-height: 1.55; }
+    .samsung-install-note summary { width: fit-content; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(224,38,56,.55); text-underline-offset: 4px; }
+    .samsung-install-note[open] summary { margin-bottom: 8px; color: var(--ink); }
+    .samsung-install-note p { margin: 3px 0; }
+    @media (max-width: 720px) { .guide-main { padding: 104px 18px 54px; } .guide-hero { padding-top: 28px; } .footer-guides .footer-links { gap: 8px; } }
+
   </style>
 
   <title>Codevean — Offline-First Android IDE with Linux Terminal &amp; AI Agent</title>
@@ -638,6 +669,52 @@
     "price": "0",
     "priceCurrency": "USD"
   }
+}</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I run VS Code on Android?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no official native desktop VS Code app for Android. You can use vscode.dev in a browser or connect to a remote VS Code host. Codevean is a native Android alternative with a local editor, Debian terminal, GitHub workflow, and Core AI."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Codevean work completely offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Codevean supports local editing and execution with tools and project dependencies already installed. Downloading packages, fetching models or provider services, and syncing with GitHub require an internet connection."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I run Python, Node.js, or C++ on Android without root?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Install the relevant toolchain in Codevean's Veanter Debian environment, then run scripts or compile projects from its terminal. Veanter works without rooting the phone; package downloads require connectivity."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use GitHub Copilot or AI coding agents on my phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Codevean Core supports GitHub Copilot and multiple model providers. AI access depends on your connected account, provider credentials, model availability, and service terms. Core presents proposed changes for review and uses approval gates for file and shell actions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I install the APK on a Samsung phone with Auto Blocker?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open Settings > Security and privacy > Auto Blocker, turn Auto Blocker off temporarily, install the Codevean APK, then turn Auto Blocker back on."
+      }
+    }
+  ]
 }</script>
 </head>
 <body>
@@ -824,6 +901,33 @@
     </section>
   </div>
 
+  <section id="faq" class="section" aria-labelledby="faq-title">
+    <div class="chapter-tag">04 · QUICK ANSWERS <span class="chapter-glyph">問</span></div>
+    <h2 id="faq-title">Frequently asked questions.</h2>
+    <div class="faq-list">
+      <article class="faq-item">
+        <h3>Can I run VS Code on Android?</h3>
+        <p>There is no official native desktop VS Code app for Android. You can use vscode.dev in a browser or connect to a remote VS Code host. Codevean is a native Android alternative with a local editor, Debian terminal, GitHub workflow, and Core AI.</p>
+      </article>
+      <article class="faq-item">
+        <h3>Does Codevean work completely offline?</h3>
+        <p>Codevean supports local editing and execution with tools and project dependencies already installed. Downloading packages, fetching models or provider services, and syncing with GitHub require an internet connection.</p>
+      </article>
+      <article class="faq-item">
+        <h3>How do I run Python, Node.js, or C++ on Android without root?</h3>
+        <p>Install the relevant toolchain in Codevean's Veanter Debian environment, then run scripts or compile projects from its terminal. Veanter works without rooting the phone; package downloads require connectivity.</p>
+      </article>
+      <article class="faq-item">
+        <h3>Can I use GitHub Copilot or AI coding agents on my phone?</h3>
+        <p>Codevean Core supports GitHub Copilot and multiple model providers. AI access depends on your connected account, provider credentials, model availability, and service terms. Core presents proposed changes for review and uses approval gates for file and shell actions.</p>
+      </article>
+      <article class="faq-item">
+        <h3>How do I install the APK on a Samsung phone with Auto Blocker?</h3>
+        <p>Open Settings > Security and privacy > Auto Blocker, turn Auto Blocker off temporarily, install the Codevean APK, then turn Auto Blocker back on.</p>
+      </article>
+    </div>
+  </section>
+
   <!-- Footer -->
   <footer>
     <div class="footer-top">
@@ -836,6 +940,16 @@
         <a href="https://instagram.com/sidvean" target="_blank" rel="noopener noreferrer" class="pill">@sidvean ↗</a>
         <a href="/delete-account" class="pill">Delete Account</a>
         <a href="mailto:sidvean@gmail.com" class="pill">sidvean@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-guides" aria-label="Codevean guides">
+      <span class="footer-guides-label">Guides</span>
+      <div class="footer-links">
+        <a class="pill" href="/vs-code-on-android/">vs code on android</a>
+        <a class="pill" href="/ai-coding-android/">ai coding android</a>
+        <a class="pill" href="/linux-terminal-android/">linux terminal android</a>
+        <a class="pill" href="/learn-coding-on-mobile/">learn coding on mobile</a>
+        <a class="pill" href="/compare/">Compare tools</a>
       </div>
     </div>
     <div class="footer-meta">
