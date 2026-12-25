@@ -153,6 +153,10 @@
       font: 0.7rem/1.5 var(--mono);
     }
     footer a { text-decoration: none; color: var(--muted); }
+    .footer-guides { flex-basis: 100%; display: flex; flex-direction: column; gap: 9px; padding-top: 8px; }
+    .footer-guides-label { color: var(--dim); font: 0.68rem/1.5 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+    .footer-guide-links { display: flex; flex-wrap: wrap; gap: 8px 14px; font: 0.78rem/1.5 var(--sans); }
+    .footer-guide-links a { text-decoration: underline; text-decoration-color: var(--crimson); text-underline-offset: 4px; }
     @media (max-width: 560px) {
       main { padding-top: 54px; }
       .panel { padding: 21px 19px; }
@@ -220,6 +224,16 @@
   <footer>
     <span>CODEVEAN · ACCOUNT &amp; DATA</span>
     <a href="/">Return to Codevean ↗</a>
+    <div class="footer-guides" aria-label="Codevean guides">
+      <span class="footer-guides-label">Guides</span>
+      <nav class="footer-guide-links" aria-label="Guides">
+      <a href="/vs-code-on-android/">VS Code on Android</a>
+      <a href="/ai-coding-android/">AI Coding on Android</a>
+      <a href="/linux-terminal-android/">Linux Terminal on Android</a>
+      <a href="/learn-coding-on-mobile/">Learn Coding on Mobile</a>
+      <a href="/compare/">Compare Android IDEs</a>
+      </nav>
+    </div>
   </footer>
 </body>
 </html>
