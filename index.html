@@ -276,6 +276,24 @@
       gap: 10px;
     }
 
+    .samsung-install-note {
+      margin-top: 12px;
+      max-width: 520px;
+      color: var(--ink-muted);
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+    .samsung-install-note summary {
+      width: fit-content;
+      cursor: pointer;
+      color: var(--ink-muted);
+      text-decoration: underline;
+      text-decoration-color: rgba(224, 38, 56, 0.55);
+      text-underline-offset: 4px;
+    }
+    .samsung-install-note[open] summary { margin-bottom: 8px; color: var(--ink); }
+    .samsung-install-note p { margin: 3px 0; }
+
     /* Sections */
     .section {
       max-width: 1080px;
@@ -589,26 +607,27 @@
     }
   </style>
 
-  <title>Codevean | Native Android IDE</title>
-  <meta name="description" content="Codevean is a native Android IDE with a local coding workspace, AI coding assistant, and GitHub sync." />
+  <title>Codevean — Offline-First Android IDE with Linux Terminal &amp; AI Agent</title>
+  <meta name="description" content="Codevean is a native, offline-first Android IDE with an embedded Debian Linux terminal (Veanter), Git/GitHub workflow, and an on-device AI coding agent (Core)." />
   <link rel="canonical" href="https://codevean.sidvean.me/" />
-  <meta property="og:title" content="Codevean | Native Android IDE" />
-  <meta property="og:description" content="Codevean is a native Android IDE with a local coding workspace, AI coding assistant, and GitHub sync." />
+  <meta property="og:title" content="Codevean — Offline-First Android IDE with Linux Terminal &amp; AI Agent" />
+  <meta property="og:description" content="Codevean is a native, offline-first Android IDE with an embedded Debian Linux terminal (Veanter), Git/GitHub workflow, and an on-device AI coding agent (Core)." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://codevean.sidvean.me/" />
   <meta property="og:image" content="https://codevean.sidvean.me/assets/hero_codevean.webp" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Codevean | Native Android IDE" />
-  <meta name="twitter:description" content="Codevean is a native Android IDE with a local coding workspace, AI coding assistant, and GitHub sync." />
+  <meta name="twitter:title" content="Codevean — Offline-First Android IDE with Linux Terminal &amp; AI Agent" />
+  <meta name="twitter:description" content="Codevean is a native, offline-first Android IDE with an embedded Debian Linux terminal (Veanter), Git/GitHub workflow, and an on-device AI coding agent (Core)." />
   <meta name="twitter:image" content="https://codevean.sidvean.me/assets/hero_codevean.webp" />
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Codevean",
-  "operatingSystem": "Android",
+  "operatingSystem": "ANDROID",
   "applicationCategory": "DeveloperApplication",
   "url": "https://codevean.sidvean.me",
-  "description": "Native Android IDE with local coding workspace, AI coding assistant, and GitHub sync.",
+  "description": "Codevean is a native, offline-first Android IDE with an embedded Debian Linux terminal (Veanter), Git/GitHub workflow, and an on-device AI coding agent (Core).",
+  "downloadUrl": "https://github.com/sidvean/codevean/releases/latest",
   "author": {
     "@type": "Person",
     "name": "Siddharth Mahida",
@@ -641,15 +660,15 @@
       </nav>
       <div class="nav-actions">
         <span class="pill"><span class="dot"></span><span id="navVersionPill">v12 · APK</span></span>
-        <a id="navDownloadBtn" href="https://github.com/sidvean/Codevean-new/releases" target="_blank" rel="noopener noreferrer" class="pill pill-cta">Download APK</a>
+        <a id="navDownloadBtn" href="https://github.com/sidvean/codevean/releases/latest" target="_blank" rel="noopener noreferrer" class="pill pill-cta">Download APK</a>
       </div>
     </div>
   </header>
 
   <!-- 00 Cover -->
   <section id="cover" class="hero">
-    <div class="hero-art-wrap" aria-hidden="true">
-      <img class="hero-art" src="./assets/hero_codevean.webp" alt="" />
+    <div class="hero-art-wrap">
+      <img class="hero-art" src="./assets/hero_codevean.webp" alt="Codevean Android IDE dark editorial hero artwork" />
     </div>
     <div class="hero-inner">
       <div class="eyebrow"><span class="dot"></span> NATIVE ANDROID IDE · KOTLIN + COMPOSE</div>
@@ -678,17 +697,23 @@
       </div>
 
       <div class="hero-cta-row">
-        <a id="heroDownloadBtn" href="https://github.com/sidvean/Codevean-new/releases" target="_blank" rel="noopener noreferrer" class="btn-primary">
+        <a id="heroDownloadBtn" href="https://github.com/sidvean/codevean/releases/latest" target="_blank" rel="noopener noreferrer" class="btn-primary">
           Download Latest APK
           <span aria-hidden="true">↓</span>
         </a>
         <button id="openVerifyBtn" type="button" class="btn-secondary">
           Verify SHA-256
         </button>
-        <a href="https://github.com/sidvean/Codevean-new" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+        <a href="https://github.com/sidvean/codevean" target="_blank" rel="noopener noreferrer" class="btn-secondary">
           GitHub Repo ↗
         </a>
       </div>
+      <details class="samsung-install-note">
+        <summary>Installing on a Samsung phone?</summary>
+        <p>1. Open Settings &gt; Security and privacy &gt; Auto Blocker.</p>
+        <p>2. Turn Auto Blocker off temporarily, then install the Codevean APK.</p>
+        <p>3. Turn Auto Blocker back on once installed.</p>
+      </details>
       <div class="release-meta" id="releaseMeta">
         <span>Fetching latest release from GitHub…</span>
       </div>
@@ -807,8 +832,8 @@
       </div>
       <div class="footer-links">
         <a href="https://sidvean.me" class="pill">sidvean.me ↗</a>
-        <a href="https://github.com/sidvean/Codevean-new/issues/new" target="_blank" rel="noopener noreferrer" class="pill">Report Bug ↗</a>
-        <a href="https://instagram.com/being_ash__" target="_blank" rel="noopener noreferrer" class="pill">@being_ash__ ↗</a>
+        <a href="https://github.com/sidvean/codevean/issues" target="_blank" rel="noopener noreferrer" class="pill">Report Bug ↗</a>
+        <a href="https://instagram.com/sidvean" target="_blank" rel="noopener noreferrer" class="pill">@sidvean ↗</a>
         <a href="/delete-account" class="pill">Delete Account</a>
         <a href="mailto:sidvean@gmail.com" class="pill">sidvean@gmail.com</a>
       </div>
@@ -830,7 +855,7 @@
       <div id="shaDisplay" class="code-block">SHA-256 will appear here when published in release notes.</div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
         <button id="copyShaBtn" type="button" class="pill pill-cta">Copy SHA-256</button>
-        <a href="https://github.com/sidvean/Codevean-new/releases" target="_blank" rel="noopener noreferrer" class="pill">View on GitHub ↗</a>
+        <a href="https://github.com/sidvean/codevean/releases/latest" target="_blank" rel="noopener noreferrer" class="pill">View on GitHub ↗</a>
       </div>
     </div>
   </div>
@@ -910,7 +935,7 @@ Verified <strong>hello.c</strong> with input <code>46</code> → <code>46 is eve
           eyebrow: 'TAB 03 // GITHUB & OTA',
           heading: 'Commit, push, and check Actions.',
           desc: 'Sync branches, manage issues, watch CI workflow runs turn green, and install verified APKs in-app.',
-          title: 'sidvean/Codevean-new',
+          title: 'sidvean/codevean',
           badge: () => 'main · synced',
           body: () => `<div style="font-weight:500;margin-bottom:8px;">Latest Workflow</div>
 <div style="border:1px solid rgba(128,128,128,0.22);border-radius:12px;padding:10px;margin-bottom:10px;">
@@ -995,7 +1020,7 @@ Verified <strong>hello.c</strong> with input <code>46</code> → <code>46 is eve
         const navDl = document.getElementById('navDownloadBtn');
         const navPill = document.getElementById('navVersionPill');
         try {
-          const res = await fetch('https://api.github.com/repos/sidvean/Codevean-new/releases/latest', {
+          const res = await fetch('https://api.github.com/repos/sidvean/codevean/releases/latest', {
             headers: { 'Accept': 'application/vnd.github+json' }
           });
           if (!res.ok) throw new Error('No release');
@@ -1023,7 +1048,7 @@ Verified <strong>hello.c</strong> with input <code>46</code> → <code>46 is eve
           }
         } catch (_) {
           metaEl.textContent = 'Android 7.0+ (minSdk 24) · Direct APK via GitHub Releases';
-          notesBox.textContent = 'Latest signed APK builds are published automatically on GitHub Releases (sidvean/Codevean-new).';
+          notesBox.textContent = 'Latest signed APK builds are published automatically on GitHub Releases (sidvean/codevean).';
         }
       })();
     })();
