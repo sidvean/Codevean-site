@@ -1016,8 +1016,6 @@ Verified <strong>hello.c</strong> with input <code>46</code> → <code>46 is eve
       (async function fetchLatestRelease() {
         const metaEl = document.getElementById('releaseMeta');
         const notesBox = document.getElementById('releaseNotesBox');
-        const dlBtn = document.getElementById('heroDownloadBtn');
-        const navDl = document.getElementById('navDownloadBtn');
         const navPill = document.getElementById('navVersionPill');
         try {
           const res = await fetch('https://api.github.com/repos/sidvean/codevean/releases/latest', {
