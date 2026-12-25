@@ -1032,8 +1032,7 @@ Verified <strong>hello.c</strong> with input <code>46</code> → <code>46 is eve
             || apks[0];
           navPill.textContent = tag + ' · APK';
           if (apk && apk.browser_download_url) {
-            dlBtn.href = apk.browser_download_url;
-            navDl.href = apk.browser_download_url;
+            // Keep both Download APK CTAs pointed at the public latest-release page.
             const mb = apk.size ? (apk.size / (1024 * 1024)).toFixed(1) + ' MB' : 'APK';
             metaEl.textContent = `${tag} · ${apk.name} (${mb}) · Android 7.0+`;
           } else {
