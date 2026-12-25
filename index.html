@@ -276,6 +276,24 @@
       gap: 10px;
     }
 
+    .samsung-install-note {
+      margin-top: 12px;
+      max-width: 520px;
+      color: var(--ink-muted);
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+    .samsung-install-note summary {
+      width: fit-content;
+      cursor: pointer;
+      color: var(--ink-muted);
+      text-decoration: underline;
+      text-decoration-color: rgba(224, 38, 56, 0.55);
+      text-underline-offset: 4px;
+    }
+    .samsung-install-note[open] summary { margin-bottom: 8px; color: var(--ink); }
+    .samsung-install-note p { margin: 3px 0; }
+
     /* Sections */
     .section {
       max-width: 1080px;
@@ -587,28 +605,60 @@
       .hero-art { opacity: 0.42; }
       .spec-grid { grid-template-columns: 1fr; }
     }
+  
+    .footer-guides { display: flex; flex-direction: column; gap: 12px; }
+    .footer-guides-label { color: var(--ink-dim); font: 0.7rem/1.5 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+    .faq-list { display: grid; gap: 12px; margin-top: 28px; }
+    .faq-item { padding: 20px 22px; background: var(--paper-2); border: 1px solid var(--border); border-radius: var(--radius); }
+    .faq-item h3 { font: 400 1.28rem/1.25 var(--serif); margin-bottom: 8px; }
+    .faq-item p { color: var(--ink-muted); font-size: 0.9rem; max-width: 78ch; }
+    .guide-main { max-width: 1080px; margin: 0 auto; padding: 130px 22px 72px; }
+    .guide-hero { padding: 34px 0 42px; border-bottom: 1px solid var(--border); }
+    .guide-hero h1 { max-width: 850px; font: 400 clamp(2.65rem, 6vw, 4.5rem)/1.04 var(--serif); letter-spacing: -0.03em; }
+    .guide-intro { max-width: 72ch; margin-top: 18px; color: var(--ink-muted); font-size: 1.04rem; }
+    .guide-cta { margin-top: 24px; }
+    .guide-content { max-width: 860px; padding: 42px 0 0; }
+    .guide-block { margin: 0 0 34px; }
+    .guide-block h2 { font: 400 clamp(1.65rem, 3vw, 2.2rem)/1.15 var(--serif); margin-bottom: 12px; }
+    .guide-block p { margin: 0 0 12px; color: var(--ink-muted); font-size: 0.94rem; }
+    .guide-block p:last-child { margin-bottom: 0; }
+    .guide-note { margin-top: 22px; padding: 18px 20px; border: 1px solid var(--border); border-left: 2px solid var(--crimson); border-radius: 0 12px 12px 0; background: var(--paper-2); color: var(--ink-muted); font-size: 0.88rem; }
+    .table-wrap { overflow-x: auto; margin: 18px 0 24px; border: 1px solid var(--border); border-radius: 12px; }
+    .table-wrap table { width: 100%; min-width: 720px; border-collapse: collapse; background: var(--paper-2); font-size: 0.82rem; }
+    .table-wrap th, .table-wrap td { padding: 13px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+    .table-wrap thead th { color: var(--ink); font: 500 0.7rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.05em; background: var(--paper-3); }
+    .table-wrap tbody th { color: var(--ink); font-weight: 500; min-width: 145px; }
+    .table-wrap td { color: var(--ink-muted); min-width: 145px; }
+    .table-wrap tr:last-child th, .table-wrap tr:last-child td { border-bottom: 0; }
+    .samsung-install-note { margin-top: 14px; max-width: 560px; color: var(--ink-muted); font-size: 0.82rem; line-height: 1.55; }
+    .samsung-install-note summary { width: fit-content; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(224,38,56,.55); text-underline-offset: 4px; }
+    .samsung-install-note[open] summary { margin-bottom: 8px; color: var(--ink); }
+    .samsung-install-note p { margin: 3px 0; }
+    @media (max-width: 720px) { .guide-main { padding: 104px 18px 54px; } .guide-hero { padding-top: 28px; } .footer-guides .footer-links { gap: 8px; } }
+
   </style>
 
-  <title>Codevean | Native Android IDE</title>
-  <meta name="description" content="Codevean is a native Android IDE with a local coding workspace, AI coding assistant, and GitHub sync." />
+  <title>Codevean — Offline-First Android IDE with Linux Terminal &amp; AI Agent</title>
+  <meta name="description" content="Codevean is a native, offline-first Android IDE with an embedded Debian Linux terminal (Veanter), Git/GitHub workflow, and an on-device AI coding agent (Core)." />
   <link rel="canonical" href="https://codevean.sidvean.me/" />
-  <meta property="og:title" content="Codevean | Native Android IDE" />
-  <meta property="og:description" content="Codevean is a native Android IDE with a local coding workspace, AI coding assistant, and GitHub sync." />
+  <meta property="og:title" content="Codevean — Offline-First Android IDE with Linux Terminal &amp; AI Agent" />
+  <meta property="og:description" content="Codevean is a native, offline-first Android IDE with an embedded Debian Linux terminal (Veanter), Git/GitHub workflow, and an on-device AI coding agent (Core)." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://codevean.sidvean.me/" />
   <meta property="og:image" content="https://codevean.sidvean.me/assets/hero_codevean.webp" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Codevean | Native Android IDE" />
-  <meta name="twitter:description" content="Codevean is a native Android IDE with a local coding workspace, AI coding assistant, and GitHub sync." />
+  <meta name="twitter:title" content="Codevean — Offline-First Android IDE with Linux Terminal &amp; AI Agent" />
+  <meta name="twitter:description" content="Codevean is a native, offline-first Android IDE with an embedded Debian Linux terminal (Veanter), Git/GitHub workflow, and an on-device AI coding agent (Core)." />
   <meta name="twitter:image" content="https://codevean.sidvean.me/assets/hero_codevean.webp" />
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Codevean",
-  "operatingSystem": "Android",
+  "operatingSystem": "ANDROID",
   "applicationCategory": "DeveloperApplication",
   "url": "https://codevean.sidvean.me",
-  "description": "Native Android IDE with local coding workspace, AI coding assistant, and GitHub sync.",
+  "description": "Codevean is a native, offline-first Android IDE with an embedded Debian Linux terminal (Veanter), Git/GitHub workflow, and an on-device AI coding agent (Core).",
+  "downloadUrl": "https://github.com/sidvean/codevean/releases/latest",
   "author": {
     "@type": "Person",
     "name": "Siddharth Mahida",
@@ -619,6 +669,52 @@
     "price": "0",
     "priceCurrency": "USD"
   }
+}</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I run VS Code on Android?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no official native desktop VS Code app for Android. You can use vscode.dev in a browser or connect to a remote VS Code host. Codevean is a native Android alternative with a local editor, Debian terminal, GitHub workflow, and Core AI."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Codevean work completely offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Codevean supports local editing and execution with tools and project dependencies already installed. Downloading packages, fetching models or provider services, and syncing with GitHub require an internet connection."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I run Python, Node.js, or C++ on Android without root?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Install the relevant toolchain in Codevean's Veanter Debian environment, then run scripts or compile projects from its terminal. Veanter works without rooting the phone; package downloads require connectivity."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use GitHub Copilot or AI coding agents on my phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Codevean Core supports GitHub Copilot and multiple model providers. AI access depends on your connected account, provider credentials, model availability, and service terms. Core presents proposed changes for review and uses approval gates for file and shell actions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I install the APK on a Samsung phone with Auto Blocker?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open Settings > Security and privacy > Auto Blocker, turn Auto Blocker off temporarily, install the Codevean APK, then turn Auto Blocker back on."
+      }
+    }
+  ]
 }</script>
 </head>
 <body>
@@ -641,15 +737,15 @@
       </nav>
       <div class="nav-actions">
         <span class="pill"><span class="dot"></span><span id="navVersionPill">v12 · APK</span></span>
-        <a id="navDownloadBtn" href="https://github.com/sidvean/Codevean-new/releases" target="_blank" rel="noopener noreferrer" class="pill pill-cta">Download APK</a>
+        <a id="navDownloadBtn" href="https://github.com/sidvean/codevean/releases/latest" target="_blank" rel="noopener noreferrer" class="pill pill-cta">Download APK</a>
       </div>
     </div>
   </header>
 
   <!-- 00 Cover -->
   <section id="cover" class="hero">
-    <div class="hero-art-wrap" aria-hidden="true">
-      <img class="hero-art" src="./assets/hero_codevean.webp" alt="" />
+    <div class="hero-art-wrap">
+      <img class="hero-art" src="./assets/hero_codevean.webp" alt="Codevean Android IDE dark editorial hero artwork" />
     </div>
     <div class="hero-inner">
       <div class="eyebrow"><span class="dot"></span> NATIVE ANDROID IDE · KOTLIN + COMPOSE</div>
@@ -669,7 +765,7 @@
         </div>
         <div class="spec-row">
           <span class="spec-k">Runner</span>
-          <span class="spec-v">Live PTY /ws/run + Termux</span>
+          <span class="spec-v">Live PTY + local toolchains</span>
         </div>
         <div class="spec-row">
           <span class="spec-k">Security</span>
@@ -678,17 +774,23 @@
       </div>
 
       <div class="hero-cta-row">
-        <a id="heroDownloadBtn" href="https://github.com/sidvean/Codevean-new/releases" target="_blank" rel="noopener noreferrer" class="btn-primary">
+        <a id="heroDownloadBtn" href="https://github.com/sidvean/codevean/releases/latest" target="_blank" rel="noopener noreferrer" class="btn-primary">
           Download Latest APK
           <span aria-hidden="true">↓</span>
         </a>
         <button id="openVerifyBtn" type="button" class="btn-secondary">
           Verify SHA-256
         </button>
-        <a href="https://github.com/sidvean/Codevean-new" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+        <a href="https://github.com/sidvean/codevean" target="_blank" rel="noopener noreferrer" class="btn-secondary">
           GitHub Repo ↗
         </a>
       </div>
+      <details class="samsung-install-note">
+        <summary>Installing on a Samsung phone?</summary>
+        <p>1. Open Settings &gt; Security and privacy &gt; Auto Blocker.</p>
+        <p>2. Turn Auto Blocker off temporarily, then install the Codevean APK.</p>
+        <p>3. Turn Auto Blocker back on once installed.</p>
+      </details>
       <div class="release-meta" id="releaseMeta">
         <span>Fetching latest release from GitHub…</span>
       </div>
@@ -799,6 +901,33 @@
     </section>
   </div>
 
+  <section id="faq" class="section" aria-labelledby="faq-title">
+    <div class="chapter-tag">04 · QUICK ANSWERS <span class="chapter-glyph">問</span></div>
+    <h2 id="faq-title">Frequently asked questions.</h2>
+    <div class="faq-list">
+      <article class="faq-item">
+        <h3>Can I run VS Code on Android?</h3>
+        <p>There is no official native desktop VS Code app for Android. You can use vscode.dev in a browser or connect to a remote VS Code host. Codevean is a native Android alternative with a local editor, Debian terminal, GitHub workflow, and Core AI.</p>
+      </article>
+      <article class="faq-item">
+        <h3>Does Codevean work completely offline?</h3>
+        <p>Codevean supports local editing and execution with tools and project dependencies already installed. Downloading packages, fetching models or provider services, and syncing with GitHub require an internet connection.</p>
+      </article>
+      <article class="faq-item">
+        <h3>How do I run Python, Node.js, or C++ on Android without root?</h3>
+        <p>Install the relevant toolchain in Codevean's Veanter Debian environment, then run scripts or compile projects from its terminal. Veanter works without rooting the phone; package downloads require connectivity.</p>
+      </article>
+      <article class="faq-item">
+        <h3>Can I use GitHub Copilot or AI coding agents on my phone?</h3>
+        <p>Codevean Core supports GitHub Copilot and multiple model providers. AI access depends on your connected account, provider credentials, model availability, and service terms. Core presents proposed changes for review and uses approval gates for file and shell actions.</p>
+      </article>
+      <article class="faq-item">
+        <h3>How do I install the APK on a Samsung phone with Auto Blocker?</h3>
+        <p>Open Settings > Security and privacy > Auto Blocker, turn Auto Blocker off temporarily, install the Codevean APK, then turn Auto Blocker back on.</p>
+      </article>
+    </div>
+  </section>
+
   <!-- Footer -->
   <footer>
     <div class="footer-top">
@@ -807,10 +936,20 @@
       </div>
       <div class="footer-links">
         <a href="https://sidvean.me" class="pill">sidvean.me ↗</a>
-        <a href="https://github.com/sidvean/Codevean-new/issues/new" target="_blank" rel="noopener noreferrer" class="pill">Report Bug ↗</a>
-        <a href="https://instagram.com/being_ash__" target="_blank" rel="noopener noreferrer" class="pill">@being_ash__ ↗</a>
+        <a href="https://github.com/sidvean/codevean/issues" target="_blank" rel="noopener noreferrer" class="pill">Report Bug ↗</a>
+        <a href="https://instagram.com/sidvean" target="_blank" rel="noopener noreferrer" class="pill">@sidvean ↗</a>
         <a href="/delete-account" class="pill">Delete Account</a>
         <a href="mailto:sidvean@gmail.com" class="pill">sidvean@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-guides" aria-label="Codevean guides">
+      <span class="footer-guides-label">Guides</span>
+      <div class="footer-links">
+        <a class="pill" href="/vs-code-on-android/">vs code on android</a>
+        <a class="pill" href="/ai-coding-android/">ai coding android</a>
+        <a class="pill" href="/linux-terminal-android/">linux terminal android</a>
+        <a class="pill" href="/learn-coding-on-mobile/">learn coding on mobile</a>
+        <a class="pill" href="/compare/">Compare tools</a>
       </div>
     </div>
     <div class="footer-meta">
@@ -830,7 +969,7 @@
       <div id="shaDisplay" class="code-block">SHA-256 will appear here when published in release notes.</div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
         <button id="copyShaBtn" type="button" class="pill pill-cta">Copy SHA-256</button>
-        <a href="https://github.com/sidvean/Codevean-new/releases" target="_blank" rel="noopener noreferrer" class="pill">View on GitHub ↗</a>
+        <a href="https://github.com/sidvean/codevean/releases/latest" target="_blank" rel="noopener noreferrer" class="pill">View on GitHub ↗</a>
       </div>
     </div>
   </div>
@@ -910,7 +1049,7 @@ Verified <strong>hello.c</strong> with input <code>46</code> → <code>46 is eve
           eyebrow: 'TAB 03 // GITHUB & OTA',
           heading: 'Commit, push, and check Actions.',
           desc: 'Sync branches, manage issues, watch CI workflow runs turn green, and install verified APKs in-app.',
-          title: 'sidvean/Codevean-new',
+          title: 'sidvean/codevean',
           badge: () => 'main · synced',
           body: () => `<div style="font-weight:500;margin-bottom:8px;">Latest Workflow</div>
 <div style="border:1px solid rgba(128,128,128,0.22);border-radius:12px;padding:10px;margin-bottom:10px;">
@@ -991,11 +1130,9 @@ Verified <strong>hello.c</strong> with input <code>46</code> → <code>46 is eve
       (async function fetchLatestRelease() {
         const metaEl = document.getElementById('releaseMeta');
         const notesBox = document.getElementById('releaseNotesBox');
-        const dlBtn = document.getElementById('heroDownloadBtn');
-        const navDl = document.getElementById('navDownloadBtn');
         const navPill = document.getElementById('navVersionPill');
         try {
-          const res = await fetch('https://api.github.com/repos/sidvean/Codevean-new/releases/latest', {
+          const res = await fetch('https://api.github.com/repos/sidvean/codevean/releases/latest', {
             headers: { 'Accept': 'application/vnd.github+json' }
           });
           if (!res.ok) throw new Error('No release');
@@ -1007,8 +1144,7 @@ Verified <strong>hello.c</strong> with input <code>46</code> → <code>46 is eve
             || apks[0];
           navPill.textContent = tag + ' · APK';
           if (apk && apk.browser_download_url) {
-            dlBtn.href = apk.browser_download_url;
-            navDl.href = apk.browser_download_url;
+            // Keep both Download APK CTAs pointed at the public latest-release page.
             const mb = apk.size ? (apk.size / (1024 * 1024)).toFixed(1) + ' MB' : 'APK';
             metaEl.textContent = `${tag} · ${apk.name} (${mb}) · Android 7.0+`;
           } else {
@@ -1023,7 +1159,7 @@ Verified <strong>hello.c</strong> with input <code>46</code> → <code>46 is eve
           }
         } catch (_) {
           metaEl.textContent = 'Android 7.0+ (minSdk 24) · Direct APK via GitHub Releases';
-          notesBox.textContent = 'Latest signed APK builds are published automatically on GitHub Releases (sidvean/Codevean-new).';
+          notesBox.textContent = 'Latest signed APK builds are published automatically on GitHub Releases (sidvean/codevean).';
         }
       })();
     })();
