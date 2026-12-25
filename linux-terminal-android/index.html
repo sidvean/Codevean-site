@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Run Debian Linux, Python, Node.js &amp; C++ on Android (No Root) | Codevean</title>
+  <meta name="description" content="Run a real arm64 Debian Linux terminal on Android without root. Codevean's Veanter environment lets you install toolchains, run local dev servers, and code offline." />
+  <link rel="canonical" href="https://codevean.sidvean.me/linux-terminal-android/" />
+  <meta property="og:title" content="Run Debian Linux, Python, Node.js &amp; C++ on Android (No Root) | Codevean" />
+  <meta property="og:description" content="Run a real arm64 Debian Linux terminal on Android without root. Codevean's Veanter environment lets you install toolchains, run local dev servers, and code offline." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://codevean.sidvean.me/linux-terminal-android/" />
+  <meta property="og:image" content="https://codevean.sidvean.me/assets/hero_codevean.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Run Debian Linux, Python, Node.js &amp; C++ on Android (No Root) | Codevean" />
+  <meta name="twitter:description" content="Run a real arm64 Debian Linux terminal on Android without root. Codevean's Veanter environment lets you install toolchains, run local dev servers, and code offline." />
+  <meta name="twitter:image" content="https://codevean.sidvean.me/assets/hero_codevean.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root { --paper:#141312; --paper-2:#1c1a18; --paper-3:#25221f; --ink:#efeae1; --ink-muted:#a69f95; --ink-dim:#736c63; --crimson:#e02638; --border:rgba(239,234,225,.1); --border-strong:rgba(239,234,225,.2); --radius:18px; --serif:'Newsreader',Georgia,serif; --sans:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--paper); color:var(--ink); font:400 1rem/1.58 var(--sans); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+    body::before { content:""; position:fixed; inset:0; pointer-events:none; z-index:50; opacity:.04; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    a { color:inherit; text-decoration:none; }
+    .crimson-bar { position:fixed; top:0; left:0; right:0; height:3px; background:var(--crimson); z-index:55; }
+    .topbar { position:fixed; top:3px; left:0; right:0; z-index:40; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); background:rgba(20,19,18,.84); border-bottom:1px solid var(--border); }
+    .topbar-inner { max-width:1180px; margin:0 auto; padding:13px 22px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .brand { display:inline-flex; align-items:center; gap:10px; font:400 1.24rem var(--serif); }
+    .nav-links { display:flex; align-items:center; gap:22px; font-size:.85rem; color:var(--ink-muted); }
+    .nav-links a:hover { color:var(--crimson); }
+    .pill { display:inline-flex; align-items:center; gap:7px; padding:6px 12px; border-radius:999px; border:1px solid var(--border); background:var(--paper-2); font: .73rem var(--mono); color:var(--ink-muted); transition:border-color .2s,color .2s; }
+    .pill:hover { border-color:var(--crimson); color:var(--ink); }
+    .pill-cta { background:var(--crimson); border-color:var(--crimson); color:#fdfbf7; font:500 .82rem var(--sans); padding:7px 15px; }
+    .pill-cta:hover { background:#c51c2d; border-color:#c51c2d; color:#fff; }
+    .dot { width:6px; height:6px; border-radius:50%; background:var(--crimson); display:inline-block; }
+    .btn-primary { display:inline-flex; align-items:center; gap:10px; padding:13px 22px; border-radius:999px; background:var(--crimson); color:#fdfbf7; font-weight:500; font-size:.92rem; box-shadow:0 10px 28px rgba(224,38,56,.25); }
+    .btn-primary:hover { background:#c51c2d; }
+    .btn-secondary { display:inline-flex; padding:13px 18px; border-radius:999px; border:1px solid var(--border-strong); background:rgba(28,26,24,.78); font-size:.88rem; color:var(--ink); }
+    .guide-main { max-width:1080px; margin:0 auto; padding:130px 22px 72px; }
+    .guide-hero { padding:34px 0 42px; border-bottom:1px solid var(--border); }
+    .eyebrow { display:inline-flex; gap:9px; font: .74rem var(--mono); letter-spacing:.08em; color:var(--crimson); margin-bottom:18px; text-transform:uppercase; }
+    h1,h2,h3 { font-family:var(--serif); font-weight:400; }
+    .guide-hero h1 { max-width:850px; font-size:clamp(2.65rem,6vw,4.5rem); line-height:1.04; letter-spacing:-.03em; }
+    .guide-intro { max-width:72ch; margin-top:18px; color:var(--ink-muted); font-size:1.04rem; }
+    .guide-cta { margin-top:24px; display:flex; flex-wrap:wrap; align-items:flex-start; gap:10px; }
+    .guide-content { max-width:860px; padding:42px 0 0; }
+    .guide-block { margin:0 0 34px; }
+    .guide-block h2 { font-size:clamp(1.65rem,3vw,2.2rem); line-height:1.15; margin-bottom:12px; }
+    .guide-block p { margin:0 0 12px; color:var(--ink-muted); font-size:.94rem; }
+    .guide-note { margin-top:22px; padding:18px 20px; border:1px solid var(--border); border-left:2px solid var(--crimson); border-radius:0 12px 12px 0; background:var(--paper-2); color:var(--ink-muted); font-size:.88rem; }
+    .table-wrap { overflow-x:auto; margin:18px 0 24px; border:1px solid var(--border); border-radius:12px; }
+    table { width:100%; min-width:720px; border-collapse:collapse; background:var(--paper-2); font-size:.82rem; }
+    th,td { padding:13px 14px; text-align:left; vertical-align:top; border-bottom:1px solid var(--border); }
+    thead th { color:var(--ink); font:500 .7rem var(--mono); text-transform:uppercase; letter-spacing:.05em; background:var(--paper-3); }
+    tbody th { color:var(--ink); font-weight:500; min-width:145px; }
+    td { color:var(--ink-muted); min-width:145px; }
+    tr:last-child th,tr:last-child td { border-bottom:0; }
+    .footer-guides { display:flex; flex-direction:column; gap:12px; }
+    .footer-guides-label { color:var(--ink-dim); font:.7rem var(--mono); letter-spacing:.08em; text-transform:uppercase; }
+    .footer-links { display:flex; flex-wrap:wrap; gap:12px; }
+    footer { max-width:1080px; margin:0 auto; padding:42px 22px 64px; display:flex; flex-direction:column; gap:24px; border-top:1px solid var(--border); }
+    .footer-top { display:flex; align-items:flex-end; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+    .footer-signoff { font:400 clamp(1.7rem,3.6vw,2.5rem)/1.15 var(--serif); }
+    .footer-signoff span { color:var(--crimson); font-style:italic; }
+    .footer-meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; font:.72rem var(--mono); color:var(--ink-dim); padding-top:18px; border-top:1px solid var(--border); }
+    @media(max-width:720px) { .nav-links { display:none; } .guide-main { padding:104px 18px 54px; } .guide-hero { padding-top:28px; } }
+    @media(max-width:560px) { .topbar-inner { padding:12px 16px; } .footer-links { gap:8px; } }
+</style>
+</head>
+<body>
+  <div class="crimson-bar" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand"><span class="dot"></span><span>Codevean</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#workspace">Workspace</a>
+        <a href="/#architecture">Architecture</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/compare/">Compare</a>
+      </nav>
+      <a class="pill pill-cta" href="https://github.com/sidvean/codevean/releases/latest" target="_blank" rel="noopener noreferrer">Download APK</a>
+    </div>
+  </header>
+  <main class="guide-main">
+    <article>
+      <header class="guide-hero">
+        <div class="eyebrow">GUIDE 03 · LINUX ON ANDROID</div>
+        <h1>A Debian terminal on Android. No root required.</h1>
+        <p class="guide-intro">Veanter provides an embedded arm64 Debian Linux environment inside Codevean. It is intended for local development tasks, from running language toolchains to testing a small server beside your editor.</p>
+        <div class="guide-cta">
+          <a class="btn-primary" href="https://github.com/sidvean/codevean/releases/latest" target="_blank" rel="noopener noreferrer">Download Latest APK <span aria-hidden="true">↓</span></a>
+        </div>
+        <details class="samsung-install-note">
+          <summary>Installing on a Samsung phone?</summary>
+          <p>1. Open Settings &gt; Security and privacy &gt; Auto Blocker.</p>
+          <p>2. Turn Auto Blocker off temporarily, then install the Codevean APK.</p>
+          <p>3. Turn Auto Blocker back on once installed.</p>
+        </details>
+      </header>
+      <div class="guide-content">
+      <section class="guide-block">
+        <h2>How Veanter fits inside Codevean</h2>
+        <p>Veanter is packaged as a companion environment within the app, so you can open a Linux terminal without rooting the phone. It runs in the Android app's user space and does not replace the Android operating system or turn the phone into a desktop Linux machine.</p>
+      </section>
+      <section class="guide-block">
+        <h2>Install toolchains and run local projects</h2>
+        <p>Use the available setup flows to add common tools such as Python, Node.js, and C/C++ toolchains. Once installed, you can run scripts, compile projects, use command-line utilities, and start local development servers. Package installation generally needs an internet connection; projects and already-installed tools can then be used offline where their dependencies allow.</p>
+      </section>
+      <section class="guide-block">
+        <h2>Keep the editor and terminal together</h2>
+        <p>The split-screen workflow lets you edit a file and run it in the terminal without constantly switching apps. For web projects, start a local development server and use the local preview flow to inspect the result on the same device.</p>
+      </section>
+      <section class="guide-block">
+        <h2>What no-root means</h2>
+        <p>No root means you do not need to unlock the bootloader or grant system-level access to use the included environment. Android still applies its normal app sandbox, storage permissions, and hardware limits. Performance and compatibility vary by device and workload.</p>
+      </section>
+
+        <aside class="guide-note">A phone is not a full workstation replacement for every workload. Large builds, heavy containers, and services that require privileged kernel features may need a desktop or server.</aside>
+      </div>
+    </article>
+  </main>
+  <footer>
+    <div class="footer-top">
+      <div class="footer-signoff">Built for pocket craft.<br />Part of <span>Sidvean</span>.</div>
+      <div class="footer-links">
+        <a href="https://sidvean.me" class="pill">sidvean.me ↗</a>
+        <a href="https://github.com/sidvean/codevean/issues" target="_blank" rel="noopener noreferrer" class="pill">Report Bug ↗</a>
+        <a href="/" class="pill">Codevean home</a>
+      </div>
+    </div>
+    <div class="footer-guides" aria-label="Codevean guides">
+      <span class="footer-guides-label">Guides</span>
+      <div class="footer-links">
+        <a class="pill" href="/vs-code-on-android/">vs code on android</a>
+        <a class="pill" href="/ai-coding-android/">ai coding android</a>
+        <a class="pill" href="/linux-terminal-android/">linux terminal android</a>
+        <a class="pill" href="/learn-coding-on-mobile/">learn coding on mobile</a>
+        <a class="pill" href="/compare/">Compare tools</a>
+      </div>
+    </div>
+    <div class="footer-meta"><span>CODEVEAN · © 2026 SIDDHARTH MAHIDA</span><span>codevean.sidvean.me</span></div>
+  </footer>
+</body>
+</html>
