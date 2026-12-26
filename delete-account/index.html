@@ -3,236 +3,758 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
-  <title>Delete Account &amp; Data — Codevean</title>
-  <meta name="description" content="Learn how to delete your Codevean account and associated data, and which files remain on your device or GitHub." />
+  <title>Delete Your Codevean Account — Codevean</title>
+  <meta name="description" content="Learn how to permanently delete your Codevean account, request deletion by email, and understand which account data is removed or remains unaffected." />
   <link rel="canonical" href="https://codevean.sidvean.me/delete-account" />
+  <meta name="robots" content="index, follow" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
   <style>
     :root {
       --paper: #141312;
-      --paper-2: #1C1A18;
-      --ink: #EFEAE1;
-      --muted: #A69F95;
-      --dim: #736C63;
-      --crimson: #E02638;
-      --border: rgba(239, 234, 225, 0.12);
+      --paper-2: #1c1a18;
+      --paper-3: #25221f;
+      --ink: #efeae1;
+      --ink-muted: #a69f95;
+      --ink-dim: #736c63;
+      --crimson: #e02638;
+      --crimson-deep: #8f1421;
+      --crimson-soft: rgba(224, 38, 56, 0.14);
+      --border: rgba(239, 234, 225, 0.1);
+      --border-strong: rgba(239, 234, 225, 0.2);
+      --ok: #34d399;
+      --radius: 18px;
       --serif: 'Newsreader', Georgia, serif;
       --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --mono: 'JetBrains Mono', ui-monospace, monospace;
     }
-    * { box-sizing: border-box; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      margin: 0;
-      min-height: 100vh;
       background: var(--paper);
       color: var(--ink);
       font-family: var(--sans);
-      line-height: 1.65;
+      line-height: 1.58;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      position: relative;
     }
-    a { color: inherit; }
-    .crimson-bar { height: 3px; background: var(--crimson); }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    .crimson-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--crimson);
+      z-index: 55;
+    }
+
     .topbar {
+      position: fixed;
+      top: 3px; left: 0; right: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(20, 19, 18, 0.84);
       border-bottom: 1px solid var(--border);
-      background: rgba(20, 19, 18, 0.92);
-    }
-    .topbar-inner, main, footer {
-      width: min(100% - 40px, 860px);
-      margin: 0 auto;
     }
     .topbar-inner {
-      min-height: 66px;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 13px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
     }
     .brand {
-      text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 10px;
       font-family: var(--serif);
-      font-size: 1.25rem;
+      font-size: 1.24rem;
+      letter-spacing: -0.01em;
     }
-    .brand-mark {
-      width: 22px;
-      height: 22px;
-      border: 1.5px solid var(--ink);
-      border-radius: 6px;
-      display: inline-grid;
-      place-items: center;
-      color: var(--crimson);
-      font-size: 0.8rem;
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
     }
-    .back-link {
-      color: var(--muted);
-      font-size: 0.84rem;
-      text-decoration: none;
+    .nav-links a:hover { color: var(--crimson); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
-    .back-link:hover, a:hover { color: #FF7180; }
-    main { padding: 76px 0 88px; }
-    .eyebrow {
-      color: var(--crimson);
-      font: 500 0.72rem/1.4 var(--mono);
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      margin-bottom: 16px;
-    }
-    h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
-    h1 {
-      max-width: 720px;
-      margin: 0;
-      font-size: clamp(2.8rem, 7vw, 4.6rem);
-      letter-spacing: -0.035em;
-      line-height: 1.03;
-    }
-    .intro {
-      max-width: 620px;
-      margin: 20px 0 42px;
-      color: var(--muted);
-      font-size: 1.02rem;
-    }
-    .content-grid { display: grid; gap: 16px; }
-    .panel {
-      padding: 25px 27px;
-      background: var(--paper-2);
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
       border: 1px solid var(--border);
-      border-radius: 16px;
+      background: var(--paper-2);
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      color: var(--ink-muted);
+      transition: border-color 0.2s, color 0.2s, transform 0.15s;
     }
-    .panel h2 {
-      margin: 0 0 12px;
-      font-size: 1.65rem;
-      line-height: 1.2;
+    .pill:hover { border-color: var(--crimson); color: var(--ink); }
+    .pill-cta {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #fdfbf7;
+      font-family: var(--sans);
+      font-weight: 500;
+      font-size: 0.82rem;
+      padding: 7px 15px;
     }
-    .panel p { margin: 0 0 12px; color: var(--muted); }
-    .panel p:last-child { margin-bottom: 0; }
-    ul { margin: 10px 0 0; padding-left: 21px; color: var(--muted); }
-    li { padding: 3px 0; }
-    .option-label {
+    .pill-cta:hover { background: #c51c2d; border-color: #c51c2d; color: #fdfbf7; transform: translateY(-1px); }
+    .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--crimson);
       display: inline-block;
-      margin-bottom: 10px;
-      color: var(--crimson);
-      font: 500 0.69rem/1.4 var(--mono);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      padding: 112px 22px 68px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      background:
+        radial-gradient(circle at 75% 40%, rgba(224, 38, 56, 0.16) 0%, rgba(224, 38, 56, 0.04) 40%, transparent 72%),
+        var(--paper);
+    }
+    .hero-art-wrap {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .hero-art {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right center;
+      opacity: 0.96;
+      filter: contrast(1.04);
+    }
+    .hero-art-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #141312 0%, #141312 34%, rgba(20, 19, 18, 0.74) 55%, rgba(20, 19, 18, 0.0) 80%);
+      z-index: 1;
+    }
+    .hero-art-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20, 19, 18, 0.08) 0%, rgba(20, 19, 18, 0.52) 84%, #141312 100%);
+      z-index: 1;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1080px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 18px;
     }
-    .path {
-      display: inline-block;
-      margin: 8px 0 10px;
-      padding: 9px 12px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      background: rgba(20, 19, 18, 0.55);
-      color: var(--ink);
-      font: 0.78rem/1.6 var(--mono);
-      overflow-wrap: anywhere;
+    .hero h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(3.3rem, 7.2vw, 5.5rem);
+      line-height: 1.01;
+      letter-spacing: -0.025em;
     }
-    .email-link {
+    .hero-sub {
+      margin-top: 18px;
+      font-size: 1.05rem;
+      color: var(--ink-muted);
+      max-width: 47ch;
+    }
+    .hero-sub em {
+      font-family: var(--serif);
+      font-style: italic;
+      color: #ff6b78;
+      font-size: 1.13rem;
+    }
+
+    .spec-grid {
+      margin-top: 30px;
+      max-width: 560px;
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 24px;
+    }
+    .spec-row { display: flex; flex-direction: column; gap: 2px; }
+    .spec-k {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--crimson);
+    }
+    .spec-v { font-size: 0.88rem; color: var(--ink); font-weight: 500; }
+
+    .hero-cta-row {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      background: var(--crimson);
+      color: #fdfbf7;
+      font-weight: 500;
+      font-size: 0.92rem;
+      box-shadow: 0 10px 28px rgba(224, 38, 56, 0.25);
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+    .btn-primary:hover { background: #c51c2d; transform: translateY(-1px); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(28, 26, 24, 0.78);
+      font-size: 0.88rem;
       color: var(--ink);
-      text-decoration-color: var(--crimson);
+      transition: border-color 0.2s, color 0.2s, transform 0.16s;
+    }
+    .btn-secondary:hover { border-color: var(--crimson); color: #ff6b78; transform: translateY(-1px); }
+    .release-meta {
+      margin-top: 14px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--ink-dim);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .samsung-install-note {
+      margin-top: 12px;
+      max-width: 520px;
+      color: var(--ink-muted);
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+    .samsung-install-note summary {
+      width: fit-content;
+      cursor: pointer;
+      color: var(--ink-muted);
+      text-decoration: underline;
+      text-decoration-color: rgba(224, 38, 56, 0.55);
       text-underline-offset: 4px;
     }
-    .fine-print {
-      margin-top: 18px !important;
-      font-size: 0.84rem;
-      color: var(--dim) !important;
+    .samsung-install-note[open] summary { margin-bottom: 8px; color: var(--ink); }
+    .samsung-install-note p { margin: 3px 0; }
+
+    /* Sections */
+    .section {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 84px 22px;
+      border-bottom: 1px solid var(--border);
     }
-    footer {
-      padding: 20px 0 34px;
-      border-top: 1px solid var(--border);
+    .section-head {
       display: flex;
+      align-items: baseline;
       justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 34px;
+      flex-wrap: wrap;
+    }
+    .chapter-tag {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      color: var(--ink-dim);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .chapter-glyph { font-family: var(--serif); color: var(--crimson); font-size: 1rem; }
+    .section h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.1rem, 4.2vw, 3rem);
+      line-height: 1.07;
+      letter-spacing: -0.02em;
+    }
+    .section-lead {
+      margin-top: 12px;
+      color: var(--ink-muted);
+      max-width: 56ch;
+      font-size: 0.96rem;
+    }
+
+    /* 01 Interactive Simulator */
+    .sim-frame {
+      background: var(--paper-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 28px;
+      align-items: center;
+    }
+    @media (max-width: 820px) { .sim-frame { grid-template-columns: 1fr; } }
+    .phone-stage {
+      background: #080808;
+      color: #f3f1ed;
+      border: 1px solid rgba(239, 234, 225, 0.16);
+      border-radius: 26px;
+      padding: 18px;
+      min-height: 350px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+    .phone-stage.paper-mode {
+      background: #f4f0e7;
+      color: #161311;
+      border-color: rgba(22, 19, 17, 0.22);
+    }
+    .phone-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      opacity: 0.82;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+    }
+    .phone-body {
+      padding: 16px 0;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      line-height: 1.65;
+      flex: 1;
+    }
+    .phone-dock {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(128, 128, 128, 0.14);
+      width: fit-content;
+      margin: 0 auto;
+    }
+    .dock-btn {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      opacity: 0.72;
+      transition: all 0.2s;
+    }
+    .dock-btn.active {
+      background: var(--crimson);
+      color: #ffffff;
+      opacity: 1;
+    }
+    .syn-kw { color: #ff6b78; font-weight: 500; }
+    .syn-fn { color: #93c5fd; }
+    .syn-str { color: #6ee7b7; }
+    .syn-dim { opacity: 0.52; }
+    .paper-mode .syn-kw { color: #c81d2b; }
+    .paper-mode .syn-fn { color: #1d4ed8; }
+    .paper-mode .syn-str { color: #047857; }
+
+    .sim-controls { display: flex; flex-direction: column; gap: 16px; }
+    .sim-controls h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 1.75rem;
+      line-height: 1.15;
+    }
+    .sim-controls p { color: var(--ink-muted); font-size: 0.92rem; }
+    .sim-btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* 02 Architecture Bento */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 820px) { .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .bento-grid { grid-template-columns: 1fr; } }
+    .bento-card {
+      background: var(--paper-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .bento-card:hover { border-color: var(--crimson); transform: translateY(-2px); }
+    .bento-tag {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--crimson);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .bento-card h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 1.32rem;
+      margin-bottom: 8px;
+    }
+    .bento-card p { font-size: 0.89rem; color: var(--ink-muted); }
+
+    /* 03 Crimson Release Notes & Install Spread */
+    .crimson-spread {
+      background: linear-gradient(135deg, #6e101a 0%, #3a0c11 100%);
+      color: #f7f1e7;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+    }
+    .crimson-spread .section { border-bottom: none; }
+    .crimson-spread .chapter-tag { color: rgba(247, 241, 231, 0.72); }
+    .crimson-spread .chapter-glyph { color: #f7f1e7; }
+    .install-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+    @media (max-width: 760px) { .install-grid { grid-template-columns: 1fr; } }
+    .install-card {
+      background: rgba(245, 240, 230, 0.08);
+      border: 1px solid rgba(245, 240, 230, 0.2);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .step-num {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      opacity: 0.75;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .install-card h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 1.32rem;
+      margin-bottom: 8px;
+    }
+    .install-card p { font-size: 0.9rem; color: rgba(247, 241, 231, 0.84); }
+
+    .notes-box {
+      margin-top: 24px;
+      background: rgba(20, 19, 18, 0.45);
+      border: 1px solid rgba(245, 240, 230, 0.18);
+      border-radius: var(--radius);
+      padding: 20px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      line-height: 1.65;
+      color: rgba(247, 241, 231, 0.9);
+      white-space: pre-wrap;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 56px 22px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .footer-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-signoff {
+      font-family: var(--serif);
+      font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+      line-height: 1.15;
+    }
+    .footer-signoff span { color: var(--crimson); font-style: italic; }
+    .footer-links {
+      display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      color: var(--dim);
-      font: 0.7rem/1.5 var(--mono);
     }
-    footer a { text-decoration: none; color: var(--muted); }
-    .footer-guides { flex-basis: 100%; display: flex; flex-direction: column; gap: 9px; padding-top: 8px; }
-    .footer-guides-label { color: var(--dim); font: 0.68rem/1.5 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
-    .footer-guide-links { display: flex; flex-wrap: wrap; gap: 8px 14px; font: 0.78rem/1.5 var(--sans); }
-    .footer-guide-links a { text-decoration: underline; text-decoration-color: var(--crimson); text-underline-offset: 4px; }
-    @media (max-width: 560px) {
-      main { padding-top: 54px; }
-      .panel { padding: 21px 19px; }
-      .topbar-inner, main, footer { width: min(100% - 32px, 860px); }
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-dim);
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
     }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(14, 12, 11, 0.76);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      background: var(--paper-2);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .code-block {
+      background: #0c0b0a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      word-break: break-all;
+      margin: 12px 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      z-index: 80;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .hero-art { opacity: 0.42; }
+      .spec-grid { grid-template-columns: 1fr; }
+    }
+  
+    .footer-guides { display: flex; flex-direction: column; gap: 12px; }
+    .footer-guides-label { color: var(--ink-dim); font: 0.7rem/1.5 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+    .faq-list { display: grid; gap: 12px; margin-top: 28px; }
+    .faq-item { padding: 20px 22px; background: var(--paper-2); border: 1px solid var(--border); border-radius: var(--radius); }
+    .faq-item h3 { font: 400 1.28rem/1.25 var(--serif); margin-bottom: 8px; }
+    .faq-item p { color: var(--ink-muted); font-size: 0.9rem; max-width: 78ch; }
+    .guide-main { max-width: 1080px; margin: 0 auto; padding: 130px 22px 72px; }
+    .guide-hero { padding: 34px 0 42px; border-bottom: 1px solid var(--border); }
+    .guide-hero h1 { max-width: 850px; font: 400 clamp(2.65rem, 6vw, 4.5rem)/1.04 var(--serif); letter-spacing: -0.03em; }
+    .guide-intro { max-width: 72ch; margin-top: 18px; color: var(--ink-muted); font-size: 1.04rem; }
+    .guide-cta { margin-top: 24px; }
+    .guide-content { max-width: 860px; padding: 42px 0 0; }
+    .guide-block { margin: 0 0 34px; }
+    .guide-block h2 { font: 400 clamp(1.65rem, 3vw, 2.2rem)/1.15 var(--serif); margin-bottom: 12px; }
+    .guide-block p { margin: 0 0 12px; color: var(--ink-muted); font-size: 0.94rem; }
+    .guide-block p:last-child { margin-bottom: 0; }
+    .guide-note { margin-top: 22px; padding: 18px 20px; border: 1px solid var(--border); border-left: 2px solid var(--crimson); border-radius: 0 12px 12px 0; background: var(--paper-2); color: var(--ink-muted); font-size: 0.88rem; }
+    .table-wrap { overflow-x: auto; margin: 18px 0 24px; border: 1px solid var(--border); border-radius: 12px; }
+    .table-wrap table { width: 100%; min-width: 720px; border-collapse: collapse; background: var(--paper-2); font-size: 0.82rem; }
+    .table-wrap th, .table-wrap td { padding: 13px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+    .table-wrap thead th { color: var(--ink); font: 500 0.7rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.05em; background: var(--paper-3); }
+    .table-wrap tbody th { color: var(--ink); font-weight: 500; min-width: 145px; }
+    .table-wrap td { color: var(--ink-muted); min-width: 145px; }
+    .table-wrap tr:last-child th, .table-wrap tr:last-child td { border-bottom: 0; }
+    .samsung-install-note { margin-top: 14px; max-width: 560px; color: var(--ink-muted); font-size: 0.82rem; line-height: 1.55; }
+    .samsung-install-note summary { width: fit-content; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(224,38,56,.55); text-underline-offset: 4px; }
+    .samsung-install-note[open] summary { margin-bottom: 8px; color: var(--ink); }
+    .samsung-install-note p { margin: 3px 0; }
+    @media (max-width: 720px) { .guide-main { padding: 104px 18px 54px; } .guide-hero { padding-top: 28px; } .footer-guides .footer-links { gap: 8px; } }
+
+
+    /* Account deletion page */
+    .delete-main { max-width: 860px; margin: 0 auto; padding: 132px 22px 72px; }
+    .delete-hero { padding: 30px 0 42px; border-bottom: 1px solid var(--border); margin-bottom: 28px; }
+    .delete-hero .eyebrow { color: var(--crimson); font: 500 0.72rem/1.4 var(--mono); letter-spacing: .09em; text-transform: uppercase; margin-bottom: 16px; }
+    .delete-hero h1 { max-width: 760px; font: 400 clamp(2.7rem, 7vw, 4.4rem)/1.03 var(--serif); letter-spacing: -.035em; }
+    .delete-intro { max-width: 660px; margin-top: 20px; color: var(--ink-muted); font-size: 1rem; }
+    .delete-grid { display: grid; gap: 14px; }
+    .delete-panel { padding: 24px 26px; background: var(--paper-2); border: 1px solid var(--border); border-radius: var(--radius); }
+    .delete-panel h2 { margin: 0 0 12px; font: 400 1.65rem/1.2 var(--serif); }
+    .delete-panel p { color: var(--ink-muted); margin: 0 0 12px; }
+    .delete-panel p:last-child { margin-bottom: 0; }
+    .delete-panel ul { margin: 10px 0 0; padding-left: 21px; color: var(--ink-muted); }
+    .delete-panel li { padding: 3px 0; }
+    .delete-label { display: inline-block; margin-bottom: 10px; color: var(--crimson); font: 500 .69rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .delete-path { display: inline-block; margin: 8px 0 12px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 9px; background: rgba(20,19,18,.55); color: var(--ink); font: .78rem/1.7 var(--mono); overflow-wrap: anywhere; }
+    .delete-panel a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--crimson); text-underline-offset: 4px; }
+    .delete-note { margin-top: 14px !important; color: var(--ink-dim) !important; font-size: .84rem; }
+    @media (max-width: 720px) { .delete-main { padding: 104px 18px 54px; } .delete-panel { padding: 21px 19px; } }
   </style>
 </head>
 <body>
   <div class="crimson-bar" aria-hidden="true"></div>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="/" aria-label="Codevean home">
-        <span class="brand-mark" aria-hidden="true">C</span>
+      <a href="/" class="brand" aria-label="Codevean home">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="12" cy="12" r="2.6" fill="#e02638"/>
+        </svg>
         <span>Codevean</span>
       </a>
-      <a class="back-link" href="/">Back to Codevean ↗</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#in-app">In-app deletion</a>
+        <a href="#email-request">Email request</a>
+        <a href="#data">Data details</a>
+        <a href="https://github.com/sidvean/codevean" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="https://github.com/sidvean/codevean/releases/latest" rel="noopener" class="pill pill-cta">Get Codevean</a>
+      </div>
     </div>
   </header>
 
-  <main>
-    <div class="eyebrow">Account &amp; privacy</div>
-    <h1>Delete account<br />&amp; data.</h1>
-    <p class="intro">You can remove your Codevean account from the app or submit a deletion request by email. This page explains what is removed, what remains, and how to proceed.</p>
+  <main class="delete-main">
+    <section class="delete-hero">
+      <div class="eyebrow"><span class="dot"></span> ACCOUNT &amp; PRIVACY</div>
+      <h1>Delete your<br />Codevean account.</h1>
+      <p class="delete-intro">You can permanently delete your account from the app or request deletion by email. Review the steps below and what account data is removed.</p>
+    </section>
 
-    <div class="content-grid">
-      <section class="panel" aria-labelledby="deleted-heading">
-        <h2 id="deleted-heading">What gets deleted</h2>
-        <p>When your account deletion is completed, the following account-linked information is removed:</p>
-        <ul>
-          <li>Your account profile.</li>
-          <li>Synced social and profile data.</li>
-          <li>Stored session tokens.</li>
-          <li>App-linked records associated with your account.</li>
-        </ul>
-      </section>
-
-      <section class="panel" aria-labelledby="retained-heading">
-        <h2 id="retained-heading">What stays on your device</h2>
-        <p>Deleting your account does not erase files stored locally on your device. Unless you uninstall Codevean or clear its app storage, these items remain:</p>
-        <ul>
-          <li>Local projects and workspace files.</li>
-        </ul>
-        <p>Repositories already pushed to your own GitHub account are also unaffected. Manage those repositories directly on <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
-      </section>
-
-      <section class="panel" aria-labelledby="app-heading">
-        <span class="option-label">Option 1</span>
-        <h2 id="app-heading">Delete directly in the app</h2>
+    <div class="delete-grid">
+      <section class="delete-panel" id="in-app" aria-labelledby="in-app-heading">
+        <span class="delete-label">Option 01 · In the app</span>
+        <h2 id="in-app-heading">Delete from Codevean</h2>
         <p>Open Codevean and follow this path:</p>
-        <div class="path">Profile / Settings → Account → Delete Account</div>
-        <p>Deletion takes effect immediately after you confirm the action in the app.</p>
+        <div class="delete-path">Settings → Account → Delete Account</div>
+        <p>Type <strong>DELETE</strong> when prompted to confirm. Your account deletion takes effect immediately after confirmation.</p>
       </section>
 
-      <section class="panel" aria-labelledby="email-heading">
-        <span class="option-label">Option 2</span>
+      <section class="delete-panel" id="email-request" aria-labelledby="email-heading">
+        <span class="delete-label">Option 02 · Without the app</span>
         <h2 id="email-heading">Request deletion by email</h2>
-        <p>Send an email to <a class="email-link" href="mailto:sidvean@gmail.com?subject=Codevean%20Account%20Deletion%20Request">sidvean@gmail.com</a> with the subject below and include your GitHub username so the request can be identified, processed, and confirmed.</p>
-        <div class="path">Subject: Codevean Account Deletion Request</div>
-        <p>Email requests are processed and confirmed within up to 7 days.</p>
-        <p class="fine-print">If you cannot access the app, use the email method. Do not send passwords, access tokens, or other credentials in your request.</p>
+        <p>Send an email from the email address associated with your GitHub account to <a href="mailto:sidvean@gmail.com?subject=Codevean%20Account%20Deletion%20Request">sidvean@gmail.com</a>.</p>
+        <div class="delete-path">Subject: Codevean Account Deletion Request</div>
+        <p>Include your GitHub username so the account can be identified. Email requests are processed within 7 days.</p>
+        <p class="delete-note">Do not include passwords, access tokens, or other login credentials in your email.</p>
+      </section>
+
+      <section class="delete-panel" id="data" aria-labelledby="deleted-heading">
+        <span class="delete-label">Permanent removal</span>
+        <h2 id="deleted-heading">What is deleted permanently</h2>
+        <p>The following Codevean account data is permanently deleted:</p>
+        <ul>
+          <li>Your Codevean profile, handle, and bio.</li>
+          <li>Your stories and uploaded story media.</li>
+          <li>Your follows, stars, and blocks.</li>
+          <li>Your activity history and login events.</li>
+        </ul>
+      </section>
+
+      <section class="delete-panel" aria-labelledby="unaffected-heading">
+        <span class="delete-label">Unaffected data</span>
+        <h2 id="unaffected-heading">What is not affected</h2>
+        <p>Deleting your Codevean account does not delete or modify:</p>
+        <ul>
+          <li>Your GitHub account.</li>
+          <li>Your GitHub repositories.</li>
+          <li>Local code files saved on your device.</li>
+        </ul>
+      </section>
+
+      <section class="delete-panel" aria-labelledby="oauth-heading">
+        <span class="delete-label">Optional security step</span>
+        <h2 id="oauth-heading">Revoke GitHub access</h2>
+        <p>You can also revoke Codevean’s OAuth access from <a href="https://github.com/settings/applications" target="_blank" rel="noopener noreferrer">GitHub Settings → Applications</a>. This is optional and separate from deleting your Codevean account.</p>
       </section>
     </div>
   </main>
 
   <footer>
-    <span>CODEVEAN · ACCOUNT &amp; DATA</span>
-    <a href="/">Return to Codevean ↗</a>
-    <div class="footer-guides" aria-label="Codevean guides">
-      <span class="footer-guides-label">Guides</span>
-      <nav class="footer-guide-links" aria-label="Guides">
-      <a href="/vs-code-on-android/">VS Code on Android</a>
-      <a href="/ai-coding-android/">AI Coding on Android</a>
-      <a href="/linux-terminal-android/">Linux Terminal on Android</a>
-      <a href="/learn-coding-on-mobile/">Learn Coding on Mobile</a>
-      <a href="/compare/">Compare Android IDEs</a>
-      </nav>
+    <div class="footer-top">
+      <div class="footer-signoff">
+        Built for pocket craft.<br />Part of <span>Codevean</span>.
+      </div>
+      <div class="footer-links">
+        <a href="/" class="pill">Codevean home</a>
+        <a href="https://github.com/sidvean/codevean" target="_blank" rel="noopener noreferrer" class="pill">GitHub ↗</a>
+        <a href="https://instagram.com/sidvean" target="_blank" rel="noopener noreferrer" class="pill">@sidvean ↗</a>
+        <a href="mailto:sidvean@gmail.com" class="pill">Contact</a>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <span>CODEVEAN · ACCOUNT &amp; DATA</span>
+      <span>codevean.sidvean.me</span>
     </div>
   </footer>
 </body>
