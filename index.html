@@ -1169,7 +1169,7 @@ Verified <strong>hello.c</strong> with input <code>46</code> → <code>46 is eve
 
           const body = (data.body || '').trim();
           notesBox.textContent = body || `Codevean ${tag} — latest signed Android release.`;
-          const shaMatch = body.match(/\\b[a-fA-F0-9]{64}\\b/);
+          const shaMatch = body.match(/\b[a-fA-F0-9]{64}\b/);
           if (shaMatch) {
             latestSha = shaMatch[0];
             shaDisplay.textContent = latestSha;
