@@ -737,7 +737,7 @@
       </nav>
       <div class="nav-actions">
         <span class="pill"><span class="dot"></span><span id="navVersionPill">v12 · APK</span></span>
-        <a id="navDownloadBtn" href="https://github.com/sidvean/codevean/releases/latest" target="_blank" rel="noopener noreferrer" class="pill pill-cta">Download APK</a>
+        <a id="navDownloadBtn" href="https://github.com/sidvean/codevean/releases/latest" rel="noopener" download class="pill pill-cta">Download APK</a>
       </div>
     </div>
   </header>
@@ -774,7 +774,7 @@
       </div>
 
       <div class="hero-cta-row">
-        <a id="heroDownloadBtn" href="https://github.com/sidvean/codevean/releases/latest" target="_blank" rel="noopener noreferrer" class="btn-primary">
+        <a id="heroDownloadBtn" href="https://github.com/sidvean/codevean/releases/latest" rel="noopener" download class="btn-primary">
           Download Latest APK
           <span aria-hidden="true">↓</span>
         </a>
@@ -1131,35 +1131,54 @@ Verified <strong>hello.c</strong> with input <code>46</code> → <code>46 is eve
         const metaEl = document.getElementById('releaseMeta');
         const notesBox = document.getElementById('releaseNotesBox');
         const navPill = document.getElementById('navVersionPill');
+        const downloadButtons = [
+          document.getElementById('navDownloadBtn'),
+          document.getElementById('heroDownloadBtn')
+        ].filter(Boolean);
+        const fallbackUrl = 'https://github.com/sidvean/codevean/releases/latest';
+
+        function setDownloadUrl(url) {
+          downloadButtons.forEach((button) => {
+            button.href = url;
+            button.rel = 'noopener';
+            button.removeAttribute('target');
+            button.setAttribute('download', '');
+          });
+        }
+
+        // Keep a working release-page destination until the API returns an APK.
+        setDownloadUrl(fallbackUrl);
         try {
           const res = await fetch('https://api.github.com/repos/sidvean/codevean/releases/latest', {
             headers: { 'Accept': 'application/vnd.github+json' }
           });
-          if (!res.ok) throw new Error('No release');
+          if (!res.ok) throw new Error('GitHub Releases API unavailable');
           const data = await res.json();
-          const tag = data.tag_name || 'v12';
-          const apks = (data.assets || []).filter(a => a.name && a.name.toLowerCase().endsWith('.apk'));
-          const apk = apks.find(a => a.name.toLowerCase().includes('release'))
-            || apks.find(a => !a.name.toLowerCase().includes('debug'))
-            || apks[0];
-          navPill.textContent = tag + ' · APK';
-          if (apk && apk.browser_download_url) {
-            // Keep both Download APK CTAs pointed at the public latest-release page.
-            const mb = apk.size ? (apk.size / (1024 * 1024)).toFixed(1) + ' MB' : 'APK';
-            metaEl.textContent = `${tag} · ${apk.name} (${mb}) · Android 7.0+`;
-          } else {
-            metaEl.textContent = `${tag} · Published on GitHub Releases`;
+          const tag = data.tag_name;
+          const apk = (data.assets || []).find((asset) =>
+            asset.name && asset.name.toLowerCase().endsWith('.apk')
+          );
+          if (!tag || !apk || !apk.browser_download_url) {
+            throw new Error('Latest release does not contain a downloadable APK');
           }
+
+          setDownloadUrl(apk.browser_download_url);
+          navPill.textContent = tag + ' · APK';
+          const mb = (apk.size / (1024 * 1024)).toFixed(2) + ' MB';
+          metaEl.textContent = `${tag} · ${apk.name} (${mb}) · Android 7.0+`;
+
           const body = (data.body || '').trim();
           notesBox.textContent = body || `Codevean ${tag} — latest signed Android release.`;
-          const shaMatch = body.match(/\b[a-fA-F0-9]{64}\b/);
+          const shaMatch = body.match(/\\b[a-fA-F0-9]{64}\\b/);
           if (shaMatch) {
             latestSha = shaMatch[0];
             shaDisplay.textContent = latestSha;
           }
         } catch (_) {
-          metaEl.textContent = 'Android 7.0+ (minSdk 24) · Direct APK via GitHub Releases';
-          notesBox.textContent = 'Latest signed APK builds are published automatically on GitHub Releases (sidvean/codevean).';
+          setDownloadUrl(fallbackUrl);
+          navPill.textContent = 'Latest · APK';
+          metaEl.textContent = 'Latest signed APK · GitHub Releases';
+          notesBox.textContent = 'Release details are temporarily unavailable. The latest signed APK is available on GitHub Releases.';
         }
       })();
     })();
